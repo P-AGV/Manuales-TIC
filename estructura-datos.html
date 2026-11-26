@@ -1,0 +1,839 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual Interactivo | Estructura de Datos</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root {
+    --principal: #17365d;
+    --secundario: #2463a6;
+    --acento: #17a2b8;
+    --fondo: #f3f6fa;
+}
+body {
+    background: var(--fondo);
+    color: #263445;
+    font-family: Arial, sans-serif;
+}
+header {
+    background: linear-gradient(120deg,#17365d,#2463a6);
+    color: white;
+    padding: 35px 20px;
+}
+.navbar {
+    background: #102b4c;
+}
+.nav-link {
+    color: white !important;
+}
+.nav-link.active {
+    background: #17a2b8 !important;
+    border-radius: 7px;
+}
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px #0000000d;
+}
+h2, h3 {
+    color: var(--principal);
+}
+h4 {
+    color: var(--secundario);
+    font-size: 1.1rem;
+}
+.acento {
+    color: var(--acento);
+    font-weight: bold;
+}
+.codigo {
+    background: #172433;
+    color: #d9edff;
+    padding: 18px;
+    border-radius: 9px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    font-family: Consolas, monospace;
+    font-size: .9rem;
+}
+.resultado {
+    background: #eaf5f7;
+    border-left: 4px solid var(--acento);
+    padding: 13px;
+    border-radius: 6px;
+    min-height: 45px;
+}
+.tarjeta {
+    border: 1px solid #e1e7ee;
+    border-radius: 10px;
+    padding: 17px;
+    height: 100%;
+    background: #fff;
+}
+.tarjeta:hover {
+    border-color: var(--acento);
+}
+.badge-unidad {
+    background: #dceaf7;
+    color: #17365d;
+}
+.btn-primary {
+    background: var(--secundario);
+    border-color: var(--secundario);
+}
+footer {
+    background: #102b4c;
+    color: white;
+    padding: 20px;
+    margin-top: 35px;
+}
+.tab-pane {
+    padding-top: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+    <span class="badge bg-info text-dark mb-2">MANUAL INTERACTIVO</span>
+    <h1 class="fw-bold">Estructura de Datos</h1>
+    <p class="lead mb-1">De los conceptos a la implementación en Java</p>
+    <p class="mb-0">Licenciatura en Ingeniería en Tecnologías de la Información e Innovación Digital</p>
+</div>
+</header>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+    <a class="navbar-brand fw-bold" href="#">ED</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#inicio">Inicio</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#unidad1">Unidad I</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#unidad2">Unidad II</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#unidad3">Unidad III</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#integrador">Integrador</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#evaluacion">Evaluación</button></li>
+        </ul>
+    </div>
+</div>
+</nav>
+
+<main class="container my-4">
+<div class="tab-content">
+
+<!-- INICIO -->
+<section class="tab-pane fade show active" id="inicio">
+
+<div class="panel">
+    <span class="badge badge-unidad">75 horas · 12 semanas</span>
+    <h2 class="mt-3">Bienvenido al laboratorio de Estructura de Datos</h2>
+    <p>
+    En esta asignatura aprenderás a organizar, almacenar, consultar y
+    manipular información mediante estructuras de datos.
+    </p>
+    <p>
+    El objetivo no es memorizar estructuras, sino comprender qué problema
+    resuelve cada una y seleccionar la más adecuada para una aplicación.
+    </p>
+</div>
+
+<h3>Ruta de aprendizaje</h3>
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="tarjeta">
+            <span class="badge bg-primary">Unidad I · 20 h</span>
+            <h4 class="mt-2">Fundamentos</h4>
+            <p>TDA, clases, objetos, encapsulamiento y POO.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="tarjeta">
+            <span class="badge bg-success">Unidad II · 35 h</span>
+            <h4 class="mt-2">Estructuras básicas</h4>
+            <p>Arreglos, listas, pilas, colas y diccionarios.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="tarjeta">
+            <span class="badge bg-warning text-dark">Unidad III · 20 h</span>
+            <h4 class="mt-2">Estructuras avanzadas</h4>
+            <p>Árboles, mapas ordenados y aplicación integradora.</p>
+        </div>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>¿Cómo trabajaremos?</h3>
+    <div class="row g-3 text-center">
+        <div class="col-md-3"><div class="tarjeta">1. Comprender<br><small>Concepto y utilidad</small></div></div>
+        <div class="col-md-3"><div class="tarjeta">2. Observar<br><small>Ejemplo en Java</small></div></div>
+        <div class="col-md-3"><div class="tarjeta">3. Experimentar<br><small>Simulador y práctica</small></div></div>
+        <div class="col-md-3"><div class="tarjeta">4. Aplicar<br><small>Proyecto integrador</small></div></div>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Conocimientos previos</h3>
+    <ul>
+        <li>Variables, operadores y estructuras de control.</li>
+        <li>Arreglos y métodos básicos.</li>
+        <li>Fundamentos de programación orientada a objetos.</li>
+        <li>Uso de Java y un entorno de desarrollo.</li>
+    </ul>
+</div>
+</section>
+
+<!-- UNIDAD I -->
+<section class="tab-pane fade" id="unidad1">
+
+<div class="panel">
+    <span class="badge badge-unidad">20 horas</span>
+    <h2 class="mt-2">Unidad I. Tipos abstractos de datos y POO</h2>
+    <p><b>Propósito:</b> comprender cómo se modela y organiza la información mediante tipos abstractos de datos y objetos.</p>
+</div>
+
+<div class="panel">
+<h3>1.1 ¿Qué es una estructura de datos?</h3>
+<p>
+Es una forma de organizar y almacenar información para facilitar
+su acceso, modificación, búsqueda y procesamiento.
+</p>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="tarjeta">
+            <h4>Ejemplo cotidiano</h4>
+            <p>Una fila de personas en un banco organiza a los usuarios según su orden de llegada.</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="tarjeta">
+            <h4>Ejemplo tecnológico</h4>
+            <p>Una aplicación almacena las actividades pendientes de un usuario en una lista.</p>
+        </div>
+    </div>
+</div>
+</div>
+
+<div class="panel">
+<h3>1.2 Tipo Abstracto de Dato (TDA)</h3>
+<p>
+Un TDA define qué información se administra y qué operaciones se pueden
+realizar, sin depender de cómo se implementan internamente.
+</p>
+<h4>Ejemplo: TDA Cuenta</h4>
+<ul>
+    <li>Datos: titular y saldo.</li>
+    <li>Operaciones: depositar, retirar y consultar saldo.</li>
+    <li>Regla: no se permite retirar más dinero del disponible.</li>
+</ul>
+
+<div class="codigo">TDA Cuenta
+
+Datos:
+    titular
+    saldo
+
+Operaciones:
+    depositar(cantidad)
+    retirar(cantidad)
+    consultarSaldo()</div>
+</div>
+
+<div class="panel">
+<h3>1.3 Relación entre TDA y POO</h3>
+<p>En Java podemos representar un TDA mediante una clase que encapsula sus atributos y operaciones.</p>
+
+<div class="codigo">public class Cuenta {
+
+    private String titular;
+    private double saldo;
+
+    public Cuenta(String titular, double saldo) {
+        this.titular = titular;
+        this.saldo = saldo;
+    }
+
+    public void depositar(double cantidad) {
+        if (cantidad > 0) {
+            saldo += cantidad;
+        }
+    }
+
+    public boolean retirar(double cantidad) {
+        if (cantidad > 0 && cantidad <= saldo) {
+            saldo -= cantidad;
+            return true;
+        }
+        return false;
+    }
+
+    public double consultarSaldo() {
+        return saldo;
+    }
+}</div>
+<p class="mt-2"><b>Observa:</b> los atributos son privados y el acceso se realiza mediante operaciones controladas.</p>
+</div>
+
+<div class="panel">
+<h3>1.4 Actividad: identifica el TDA</h3>
+<p>Una aplicación necesita administrar tareas pendientes. Cada tarea tiene título, descripción y estado.</p>
+<p><b>¿Qué operaciones debería ofrecer el TDA Tarea?</b></p>
+<div id="quiz1">
+    <div class="form-check"><input class="form-check-input" type="checkbox" value="agregar"><label class="form-check-label">Agregar una tarea</label></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox" value="completar"><label class="form-check-label">Marcar como completada</label></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox" value="borrar"><label class="form-check-label">Eliminar una tarea</label></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox" value="pantalla"><label class="form-check-label">Cambiar el color del fondo de la computadora</label></div>
+    <button class="btn btn-primary mt-3" onclick="revisarQuiz1()">Comprobar</button>
+    <div id="respuestaQuiz1" class="resultado mt-3"></div>
+</div>
+</div>
+
+<div class="panel">
+<h3>1.5 Práctica: modelando una tarea</h3>
+<p><b>Historia de usuario:</b> como usuario, quiero registrar una tarea con título y estado para organizar mis actividades.</p>
+<p><b>Reglas de negocio:</b></p>
+<ul>
+    <li>El título es obligatorio.</li>
+    <li>Una tarea nueva inicia como pendiente.</li>
+    <li>Una tarea puede cambiar a completada.</li>
+</ul>
+<p><b>Reto:</b> implementar la clase <code>Tarea</code> con atributos privados, constructor, métodos para completar y consultar su información.</p>
+</div>
+</section>
+
+<!-- UNIDAD II -->
+<section class="tab-pane fade" id="unidad2">
+
+<div class="panel">
+    <span class="badge badge-unidad">35 horas</span>
+    <h2 class="mt-2">Unidad II. Estructuras de datos básicas</h2>
+    <p><b>Propósito:</b> implementar estructuras que permitan almacenar y recuperar colecciones de datos.</p>
+</div>
+
+<div class="panel">
+<h3>2.1 Arreglos</h3>
+<p>Un arreglo almacena varios elementos del mismo tipo y permite acceder a ellos mediante un índice.</p>
+<div class="codigo">int[] calificaciones = {9, 8, 10, 7, 9};
+
+System.out.println(calificaciones[0]); // 9
+
+for (int i = 0; i < calificaciones.length; i++) {
+    System.out.println(calificaciones[i]);
+}</div>
+<p><b>Importante:</b> los índices comienzan en cero y el tamaño del arreglo es fijo.</p>
+</div>
+
+<div class="panel">
+<h3>Simulador de arreglos</h3>
+<p>Agrega números y observa cómo se almacenan en un arreglo.</p>
+<div class="input-group mb-3">
+    <input type="number" id="numeroArray" class="form-control" placeholder="Escribe un número">
+    <button class="btn btn-primary" onclick="agregarArray()">Agregar</button>
+</div>
+<div id="vistaArray" class="resultado">Arreglo vacío</div>
+<button class="btn btn-outline-danger btn-sm mt-2" onclick="limpiarArray()">Limpiar</button>
+</div>
+
+<div class="panel">
+<h3>2.2 Listas dinámicas: ArrayList</h3>
+<p>Una lista permite agregar y eliminar elementos sin definir previamente una capacidad fija.</p>
+<div class="codigo">import java.util.ArrayList;
+
+ArrayList&lt;String&gt; actividades = new ArrayList&lt;&gt;();
+
+actividades.add("Estudiar Java");
+actividades.add("Realizar práctica");
+actividades.add("Entregar proyecto");
+
+actividades.remove("Estudiar Java");
+
+for (String actividad : actividades) {
+    System.out.println(actividad);
+}</div>
+<h4>Operaciones frecuentes</h4>
+<table class="table table-bordered">
+<tr><th>Operación</th><th>Descripción</th></tr>
+<tr><td>add()</td><td>Agrega un elemento.</td></tr>
+<tr><td>get()</td><td>Consulta por posición.</td></tr>
+<tr><td>set()</td><td>Modifica un elemento.</td></tr>
+<tr><td>remove()</td><td>Elimina un elemento.</td></tr>
+<tr><td>size()</td><td>Devuelve la cantidad de elementos.</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>2.3 Pilas (Stack)</h3>
+<p>Una pila utiliza el principio <b>LIFO</b>: el último elemento en entrar es el primero en salir.</p>
+<p>Ejemplo cotidiano: una pila de platos.</p>
+<div class="codigo">import java.util.Stack;
+
+Stack&lt;String&gt; pila = new Stack&lt;&gt;();
+
+pila.push("Documento 1");
+pila.push("Documento 2");
+pila.push("Documento 3");
+
+System.out.println(pila.peek()); // Documento 3
+System.out.println(pila.pop());  // Extrae Documento 3</div>
+
+<h4>Simulador de pila</h4>
+<div class="input-group mb-3">
+    <input id="datoPila" class="form-control" placeholder="Nombre del elemento">
+    <button class="btn btn-primary" onclick="pushPila()">Push</button>
+    <button class="btn btn-warning" onclick="popPila()">Pop</button>
+</div>
+<div id="vistaPila" class="resultado">Pila vacía</div>
+<p class="small text-muted mt-2">La parte superior representa el último elemento agregado.</p>
+</div>
+
+<div class="panel">
+<h3>2.4 Colas (Queue)</h3>
+<p>Una cola utiliza el principio <b>FIFO</b>: el primero en entrar es el primero en salir.</p>
+<p>Ejemplo cotidiano: una fila para recibir atención.</p>
+<div class="codigo">import java.util.LinkedList;
+import java.util.Queue;
+
+Queue&lt;String&gt; cola = new LinkedList&lt;&gt;();
+
+cola.offer("Usuario 1");
+cola.offer("Usuario 2");
+cola.offer("Usuario 3");
+
+System.out.println(cola.peek()); // Usuario 1
+System.out.println(cola.poll()); // Atiende Usuario 1</div>
+
+<h4>Simulador de cola</h4>
+<div class="input-group mb-3">
+    <input id="datoCola" class="form-control" placeholder="Nombre del usuario">
+    <button class="btn btn-primary" onclick="entrarCola()">Encolar</button>
+    <button class="btn btn-warning" onclick="salirCola()">Atender</button>
+</div>
+<div id="vistaCola" class="resultado">Cola vacía</div>
+</div>
+
+<div class="panel">
+<h3>2.5 Diccionarios y mapas</h3>
+<p>Un mapa almacena información mediante pares clave-valor. Cada clave identifica un valor.</p>
+<div class="codigo">import java.util.HashMap;
+
+HashMap&lt;Integer, String&gt; alumnos = new HashMap&lt;&gt;();
+
+alumnos.put(101, "Ana");
+alumnos.put(102, "Luis");
+alumnos.put(103, "Sofía");
+
+System.out.println(alumnos.get(102)); // Luis
+
+alumnos.remove(103);</div>
+<p>Ejemplo de uso: consultar el nombre de un alumno mediante su matrícula.</p>
+</div>
+
+<div class="panel">
+<h3>2.6 Comparación de estructuras básicas</h3>
+<table class="table table-striped table-bordered">
+<thead><tr><th>Estructura</th><th>Organización</th><th>Uso recomendado</th></tr></thead>
+<tbody>
+<tr><td>Arreglo</td><td>Índices</td><td>Colección de tamaño fijo</td></tr>
+<tr><td>ArrayList</td><td>Secuencial</td><td>Listas modificables</td></tr>
+<tr><td>Stack</td><td>LIFO</td><td>Deshacer acciones</td></tr>
+<tr><td>Queue</td><td>FIFO</td><td>Atención por turnos</td></tr>
+<tr><td>HashMap</td><td>Clave-valor</td><td>Búsqueda por identificador</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="panel">
+<h3>2.7 Práctica integradora de la unidad</h3>
+<p><b>Reto:</b> desarrollar un administrador de actividades que permita:</p>
+<ol>
+    <li>Registrar actividades en una lista.</li>
+    <li>Consultar actividades por posición.</li>
+    <li>Administrar actividades recientes mediante una pila.</li>
+    <li>Simular la atención de solicitudes mediante una cola.</li>
+    <li>Consultar actividades mediante un identificador usando un mapa.</li>
+</ol>
+<p><b>Evidencia:</b> código fuente, capturas de ejecución, casos de prueba y reporte breve de la estructura seleccionada y su justificación.</p>
+</div>
+
+</section>
+
+<!-- UNIDAD III -->
+<section class="tab-pane fade" id="unidad3">
+
+<div class="panel">
+    <span class="badge badge-unidad">20 horas</span>
+    <h2 class="mt-2">Unidad III. Estructuras de datos avanzadas</h2>
+    <p><b>Propósito:</b> reconocer y aplicar estructuras que permiten organizar información de manera jerárquica u ordenada.</p>
+</div>
+
+<div class="panel">
+<h3>3.1 Árboles</h3>
+<p>Un árbol es una estructura jerárquica formada por nodos conectados mediante relaciones padre-hijo.</p>
+<pre class="codigo">             A
+           /   \
+          B     C
+         / \     \
+        D   E     F</pre>
+<ul>
+    <li><b>Raíz:</b> nodo inicial.</li>
+    <li><b>Padre:</b> nodo que tiene descendientes.</li>
+    <li><b>Hijo:</b> nodo conectado debajo de otro.</li>
+    <li><b>Hoja:</b> nodo sin hijos.</li>
+    <li><b>Altura:</b> longitud del camino más largo desde la raíz hasta una hoja, según la convención utilizada.</li>
+</ul>
+</div>
+
+<div class="panel">
+<h3>3.2 Árbol binario de búsqueda</h3>
+<p>Es un árbol binario que organiza sus valores de modo que los menores se ubican a la izquierda y los mayores a la derecha de cada nodo.</p>
+<div class="codigo">import java.util.TreeSet;
+
+TreeSet&lt;Integer&gt; numeros = new TreeSet&lt;&gt;();
+
+numeros.add(50);
+numeros.add(30);
+numeros.add(70);
+numeros.add(20);
+numeros.add(40);
+
+System.out.println(numeros);</div>
+<p>En Java, <code>TreeSet</code> mantiene elementos únicos y ordenados. No es una implementación directa de un árbol binario de búsqueda didáctico, pero permite observar el comportamiento de un conjunto ordenado.</p>
+</div>
+
+<div class="panel">
+<h3>3.3 TreeMap</h3>
+<p>TreeMap almacena pares clave-valor y mantiene las claves ordenadas.</p>
+<div class="codigo">import java.util.TreeMap;
+
+TreeMap&lt;Integer, String&gt; actividades = new TreeMap&lt;&gt;();
+
+actividades.put(3, "Entregar reporte");
+actividades.put(1, "Estudiar");
+actividades.put(2, "Realizar práctica");
+
+System.out.println(actividades);</div>
+<p><b>Resultado:</b> las claves se presentan en orden ascendente.</p>
+</div>
+
+<div class="panel">
+<h3>3.4 HashMap vs. TreeMap</h3>
+<table class="table table-bordered">
+<tr><th>Característica</th><th>HashMap</th><th>TreeMap</th></tr>
+<tr><td>Almacenamiento</td><td>Clave-valor</td><td>Clave-valor</td></tr>
+<tr><td>Orden de claves</td><td>No garantiza orden</td><td>Orden natural o comparador</td></tr>
+<tr><td>Uso</td><td>Consulta por clave</td><td>Consulta ordenada</td></tr>
+<tr><td>Complejidad típica</td><td>O(1) promedio en operaciones básicas</td><td>O(log n) en operaciones básicas</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>3.5 Actividad: selecciona la estructura</h3>
+<p>Selecciona la estructura más adecuada para cada situación.</p>
+<div class="mb-3">
+<label class="form-label">A. Atender solicitudes conforme llegan.</label>
+<select id="preguntaA" class="form-select">
+<option value="">Selecciona</option>
+<option value="stack">Stack</option>
+<option value="queue">Queue</option>
+<option value="map">HashMap</option>
+</select>
+</div>
+<div class="mb-3">
+<label class="form-label">B. Consultar alumnos mediante matrícula.</label>
+<select id="preguntaB" class="form-select">
+<option value="">Selecciona</option>
+<option value="stack">Stack</option>
+<option value="queue">Queue</option>
+<option value="map">HashMap</option>
+</select>
+</div>
+<div class="mb-3">
+<label class="form-label">C. Mantener claves ordenadas.</label>
+<select id="preguntaC" class="form-select">
+<option value="">Selecciona</option>
+<option value="stack">Stack</option>
+<option value="tree">TreeMap</option>
+<option value="array">Arreglo</option>
+</select>
+</div>
+<button class="btn btn-primary" onclick="revisarUnidad3()">Evaluar respuestas</button>
+<div id="resultadoUnidad3" class="resultado mt-3"></div>
+</div>
+
+<div class="panel">
+<h3>3.6 Práctica: catálogo ordenado de actividades</h3>
+<p>Desarrolla un programa con TreeMap que permita registrar actividades con un identificador numérico y consultar el catálogo ordenado.</p>
+<p><b>Requisitos:</b></p>
+<ul>
+<li>Registrar al menos cinco actividades.</li>
+<li>Mostrar las actividades ordenadas por identificador.</li>
+<li>Consultar una actividad por su clave.</li>
+<li>Eliminar una actividad.</li>
+<li>Comprobar el resultado de cada operación.</li>
+</ul>
+</div>
+
+</section>
+
+<!-- INTEGRADOR -->
+<section class="tab-pane fade" id="integrador">
+
+<div class="panel">
+<h2>Proyecto integrador: Sistema de Gestión de Actividades</h2>
+<p>Construir una aplicación que permita administrar las actividades académicas de un estudiante.</p>
+</div>
+
+<div class="panel">
+<h3>Historia de usuario</h3>
+<blockquote class="blockquote">
+<p>Como estudiante, quiero registrar, consultar, organizar y dar seguimiento a mis actividades académicas para cumplir oportunamente con mis entregas.</p>
+</blockquote>
+</div>
+
+<div class="panel">
+<h3>Reglas de negocio</h3>
+<ol>
+<li>Cada actividad tiene identificador, título, descripción y estado.</li>
+<li>El identificador no debe repetirse.</li>
+<li>Una actividad nueva inicia como pendiente.</li>
+<li>Una actividad puede marcarse como completada.</li>
+<li>Las solicitudes de atención se procesan en orden de llegada.</li>
+</ol>
+</div>
+
+<div class="panel">
+<h3>Requerimientos funcionales</h3>
+<table class="table table-bordered">
+<tr><th>ID</th><th>Funcionalidad</th><th>Estructura sugerida</th></tr>
+<tr><td>RF01</td><td>Registrar actividades</td><td>ArrayList</td></tr>
+<tr><td>RF02</td><td>Consultar por identificador</td><td>HashMap</td></tr>
+<tr><td>RF03</td><td>Ordenar por identificador</td><td>TreeMap</td></tr>
+<tr><td>RF04</td><td>Administrar acciones recientes</td><td>Stack</td></tr>
+<tr><td>RF05</td><td>Procesar solicitudes</td><td>Queue</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>Entregas del proyecto</h3>
+<div class="form-check"><input class="form-check-input" type="checkbox" id="e1"><label class="form-check-label" for="e1">Análisis del problema e identificación de datos.</label></div>
+<div class="form-check"><input class="form-check-input" type="checkbox" id="e2"><label class="form-check-label" for="e2">Diagrama de clases y diseño de estructuras.</label></div>
+<div class="form-check"><input class="form-check-input" type="checkbox" id="e3"><label class="form-check-label" for="e3">Implementación de las estructuras en Java.</label></div>
+<div class="form-check"><input class="form-check-input" type="checkbox" id="e4"><label class="form-check-label" for="e4">Pruebas de funcionamiento y evidencias.</label></div>
+<div class="form-check"><input class="form-check-input" type="checkbox" id="e5"><label class="form-check-label" for="e5">Demostración y justificación técnica.</label></div>
+<div class="progress mt-3">
+<div class="progress-bar" id="avanceProyecto" style="width:0%">0%</div>
+</div>
+</div>
+
+<div class="panel">
+<h3>Pruebas de aceptación</h3>
+<ul>
+<li>Al registrar una actividad, aparece en el listado.</li>
+<li>Al consultar una clave existente, se muestra la actividad correcta.</li>
+<li>Al registrar una clave repetida, se informa el problema.</li>
+<li>Las actividades ordenadas aparecen según su identificador.</li>
+<li>La cola atiende primero la solicitud que ingresó primero.</li>
+</ul>
+</div>
+
+</section>
+
+<!-- EVALUACION -->
+<section class="tab-pane fade" id="evaluacion">
+
+<div class="panel">
+<h2>Evaluación del aprendizaje</h2>
+<p>La evaluación se organiza por unidad de aprendizaje y considera los criterios establecidos en el encuadre de la asignatura.</p>
+</div>
+
+<div class="panel">
+<h3>Evidencias y ponderación</h3>
+<table class="table table-bordered">
+<thead><tr><th>Unidad</th><th>Evidencia</th><th>Ponderación</th></tr></thead>
+<tbody>
+<tr><td>Unidad I</td><td>Mapa conceptual de TDA y POO</td><td>25%</td></tr>
+<tr><td>Unidad II</td><td>Reporte comparativo de estructuras</td><td>37.5%</td></tr>
+<tr><td>Unidad III</td><td>Portafolio de evidencias inicial del proyecto integrador</td><td>37.5%</td></tr>
+</tbody>
+</table>
+<p class="small text-muted">Las ponderaciones anteriores corresponden a las evidencias globales indicadas para el curso; los instrumentos y criterios específicos deben detallarse en cada unidad.</p>
+</div>
+
+<div class="panel">
+<h3>Rúbrica general del proyecto</h3>
+<table class="table table-bordered">
+<tr><th>Criterio</th><th>Sobresaliente</th><th>Satisfactorio</th><th>Requiere mejorar</th></tr>
+<tr><td>Selección de estructuras</td><td>Justifica correctamente cada elección.</td><td>Selecciona estructuras adecuadas con justificación parcial.</td><td>Selecciona sin considerar el problema.</td></tr>
+<tr><td>Implementación</td><td>Código funcional, organizado y reutilizable.</td><td>Funciona con detalles por corregir.</td><td>Presenta errores que impiden su uso.</td></tr>
+<tr><td>Pruebas</td><td>Prueba casos normales y excepcionales.</td><td>Prueba los casos principales.</td><td>No documenta pruebas suficientes.</td></tr>
+<tr><td>Documentación</td><td>Explica decisiones y resultados con claridad.</td><td>Documentación básica.</td><td>Documentación incompleta.</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h3>Autoevaluación</h3>
+<p>Marca los aprendizajes que puedes demostrar.</p>
+<div id="auto">
+    <div class="form-check"><input class="form-check-input" type="checkbox"><label class="form-check-label">Explico qué es un TDA.</label></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox"><label class="form-check-label">Implemento arreglos y listas.</label></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox"><label class="form-check-label">Distingo el comportamiento LIFO y FIFO.</label></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox"><label class="form-check-label">Utilizo HashMap y TreeMap.</label></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox"><label class="form-check-label">Selecciono estructuras según el problema.</label></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox"><label class="form-check-label">Integro estructuras en una aplicación Java.</label></div>
+</div>
+<button class="btn btn-primary mt-3" onclick="evaluarAuto()">Ver mi avance</button>
+<div id="resultadoAuto" class="resultado mt-3"></div>
+</div>
+
+</section>
+
+</div>
+</main>
+
+<footer class="text-center">
+    <p class="mb-1">Manual didáctico interactivo · Estructura de Datos</p>
+    <small>Licenciatura en Ingeniería en Tecnologías de la Información e Innovación Digital</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// ARREGLO
+let arreglo = [];
+
+function mostrarArray() {
+    document.getElementById("vistaArray").innerHTML =
+        arreglo.length
+        ? arreglo.map((n,i) => `[${i}] ${n}`).join(" &nbsp; | &nbsp; ")
+        : "Arreglo vacío";
+}
+
+function agregarArray() {
+    const campo = document.getElementById("numeroArray");
+    if (campo.value === "") return;
+    arreglo.push(Number(campo.value));
+    campo.value = "";
+    mostrarArray();
+}
+
+function limpiarArray() {
+    arreglo = [];
+    mostrarArray();
+}
+
+// PILA
+let pila = [];
+
+function mostrarPila() {
+    document.getElementById("vistaPila").innerHTML =
+        pila.length
+        ? "Base → " + pila.join(" → ") + " ← Tope"
+        : "Pila vacía";
+}
+
+function pushPila() {
+    const campo = document.getElementById("datoPila");
+    if (!campo.value.trim()) return;
+    pila.push(campo.value.trim());
+    campo.value = "";
+    mostrarPila();
+}
+
+function popPila() {
+    if (!pila.length) {
+        alert("La pila está vacía");
+        return;
+    }
+    alert("Elemento extraído: " + pila.pop());
+    mostrarPila();
+}
+
+// COLA
+let cola = [];
+
+function mostrarCola() {
+    document.getElementById("vistaCola").innerHTML =
+        cola.length
+        ? "Frente → " + cola.join(" → ") + " ← Final"
+        : "Cola vacía";
+}
+
+function entrarCola() {
+    const campo = document.getElementById("datoCola");
+    if (!campo.value.trim()) return;
+    cola.push(campo.value.trim());
+    campo.value = "";
+    mostrarCola();
+}
+
+function salirCola() {
+    if (!cola.length) {
+        alert("La cola está vacía");
+        return;
+    }
+    alert("Atendiendo: " + cola.shift());
+    mostrarCola();
+}
+
+// EVALUACIONES
+function revisarQuiz1() {
+    const marcadas = [...document.querySelectorAll("#quiz1 input:checked")]
+        .map(x => x.value);
+    const correctas = ["agregar","completar","borrar"];
+    const correcto = marcadas.length === correctas.length &&
+        correctas.every(x => marcadas.includes(x));
+
+    document.getElementById("respuestaQuiz1").textContent =
+        correcto
+        ? "¡Correcto! Identificaste las operaciones principales."
+        : "Revisa tus respuestas. Considera las operaciones que administran una tarea.";
+}
+
+function revisarUnidad3() {
+    let aciertos = 0;
+    if (document.getElementById("preguntaA").value === "queue") aciertos++;
+    if (document.getElementById("preguntaB").value === "map") aciertos++;
+    if (document.getElementById("preguntaC").value === "tree") aciertos++;
+
+    document.getElementById("resultadoUnidad3").textContent =
+        `Resultado: ${aciertos} de 3 respuestas correctas.`;
+}
+
+function evaluarAuto() {
+    const total = document.querySelectorAll("#auto input").length;
+    const marcados = document.querySelectorAll("#auto input:checked").length;
+    const porcentaje = Math.round(marcados / total * 100);
+
+    document.getElementById("resultadoAuto").textContent =
+        `Has identificado ${marcados} de ${total} aprendizajes (${porcentaje}%).`;
+}
+
+// AVANCE DEL PROYECTO
+document.querySelectorAll("#integrador input[type=checkbox]").forEach(c => {
+    c.addEventListener("change", actualizarAvance);
+});
+
+function actualizarAvance() {
+    const total = document.querySelectorAll("#integrador input[type=checkbox]").length;
+    const marcados = document.querySelectorAll("#integrador input:checked").length;
+    const porcentaje = Math.round(marcados / total * 100);
+    const barra = document.getElementById("avanceProyecto");
+    barra.style.width = porcentaje + "%";
+    barra.textContent = porcentaje + "%";
+}
+</script>
+
+</body>
+</html>

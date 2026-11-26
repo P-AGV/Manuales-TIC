@@ -1,0 +1,1586 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de Fundamentos de Programación</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: linear-gradient(120deg,#142b52,#2563eb);
+    color: white;
+    padding: 35px 20px;
+    border-radius: 15px;
+}
+
+.card {
+    border: none;
+    border-radius: 14px;
+}
+
+.nav-link {
+    font-weight: bold;
+}
+
+.nav-link.active {
+    background-color: #1d4ed8 !important;
+}
+
+h2, h3 {
+    color: #1e3a8a;
+}
+
+.editor {
+    background: #111827;
+    color: #a7f3d0;
+    font-family: Consolas, monospace;
+    min-height: 300px;
+    font-size: 15px;
+}
+
+.pseudocodigo {
+    background: #172033;
+    color: #a7f3d0;
+    padding: 18px;
+    border-radius: 10px;
+    font-family: Consolas, monospace;
+    white-space: pre-wrap;
+    font-size: 14px;
+    overflow-x: auto;
+}
+
+.resultado {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 15px;
+    min-height: 60px;
+    white-space: pre-wrap;
+}
+
+.etiqueta {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.paso {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+footer {
+    font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container py-4">
+
+<!-- ENCABEZADO -->
+
+<header class="mb-4">
+    <h1 class="fw-bold">Laboratorio de Fundamentos de Programación</h1>
+    <h5>Profesora AGV</h5>
+    <p class="lead mb-1">
+        Aprende a diseñar, escribir, ejecutar y comprobar algoritmos.
+    </p>
+    <p class="mb-0">
+        Ingeniería en Tecnologías de la Información e Innovación Digital
+    </p>
+</header>
+
+<!-- NAVEGACIÓN -->
+
+<ul class="nav nav-pills gap-2 mb-4 flex-wrap">
+
+    <li class="nav-item">
+        <button class="nav-link active" data-bs-toggle="pill"
+        data-bs-target="#inicio">Inicio</button>
+    </li>
+
+    <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="pill"
+        data-bs-target="#conceptos">Conceptos</button>
+    </li>
+
+    <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="pill"
+        data-bs-target="#editor">Editor</button>
+    </li>
+
+    <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="pill"
+        data-bs-target="#practicas">Prácticas</button>
+    </li>
+
+    <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="pill"
+        data-bs-target="#evaluacion">Evaluación</button>
+    </li>
+
+</ul>
+
+<div class="tab-content">
+
+<!-- ================================================= -->
+<!-- INICIO -->
+<!-- ================================================= -->
+
+<div class="tab-pane fade show active" id="inicio">
+
+    <div class="card shadow-sm p-4 mb-3">
+
+        <h2>Bienvenido al laboratorio</h2>
+
+        <p>
+        En programación primero analizamos un problema,
+        después diseñamos una solución y finalmente
+        la convertimos en instrucciones que puede ejecutar
+        una computadora.
+        </p>
+
+        <div class="row text-center g-3">
+
+            <div class="col-md-4">
+                <div class="bg-primary-subtle p-3 rounded">
+                    <h3>1</h3>
+                    <b>Analizar</b>
+                    <p>Comprender el problema.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="bg-warning-subtle p-3 rounded">
+                    <h3>2</h3>
+                    <b>Diseñar</b>
+                    <p>Construir el algoritmo.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="bg-success-subtle p-3 rounded">
+                    <h3>3</h3>
+                    <b>Comprobar</b>
+                    <p>Verificar los resultados.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm p-4 mb-3">
+
+        <h2>Objetivo</h2>
+
+        <p class="mb-0">
+        Desarrollar el pensamiento lógico mediante la construcción
+        de algoritmos utilizando variables, operadores,
+        estructuras de decisión y ciclos.
+        </p>
+
+    </div>
+
+    <div class="card shadow-sm p-4">
+
+        <h2>Ruta de aprendizaje</h2>
+
+        <div class="paso">01. Variables y operaciones.</div>
+        <div class="paso">02. Entrada y salida de datos.</div>
+        <div class="paso">03. Estructuras condicionales.</div>
+        <div class="paso">04. Estructuras repetitivas.</div>
+        <div class="paso">05. Resolución de problemas.</div>
+        <div class="paso">06. Pruebas y validación.</div>
+
+    </div>
+
+</div>
+
+<!-- ================================================= -->
+<!-- CONCEPTOS -->
+<!-- ================================================= -->
+
+<div class="tab-pane fade" id="conceptos">
+
+    <div class="card shadow-sm p-4 mb-3">
+
+        <h2>Entrada – Proceso – Salida</h2>
+
+        <div class="row text-center g-2">
+
+            <div class="col-md-4">
+                <div class="bg-primary-subtle p-3 rounded">
+                    <h4>Entrada</h4>
+                    Datos proporcionados.
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="bg-warning-subtle p-3 rounded">
+                    <h4>Proceso</h4>
+                    Operaciones y cálculos.
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="bg-success-subtle p-3 rounded">
+                    <h4>Salida</h4>
+                    Resultado obtenido.
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm p-4 mb-3">
+
+        <h2>Ejemplo: calcular promedio</h2>
+
+        <p><b>Historia de usuario:</b></p>
+
+        Como estudiante, quiero calcular el promedio de tres
+        calificaciones para conocer mi resultado final.
+
+        <p><b>Regla de negocio:</b></p>
+
+        El promedio se obtiene sumando las tres calificaciones
+        y dividiendo entre tres.
+
+        <pre class="pseudocodigo">Algoritmo Promedio
+
+    Leer cal1
+    Leer cal2
+    Leer cal3
+
+    promedio = (cal1 + cal2 + cal3) / 3
+
+    Escribir promedio
+
+FinAlgoritmo</pre>
+
+    </div>
+
+    <div class="card shadow-sm p-4">
+
+        <h2>Estructuras básicas</h2>
+
+        <p><b>Condicional:</b> permite tomar decisiones.</p>
+
+        <pre class="pseudocodigo">Si edad >= 18 Entonces
+    Escribir "Mayor de edad"
+SiNo
+    Escribir "Menor de edad"
+FinSi</pre>
+
+        <p><b>Ciclo:</b> permite repetir instrucciones.</p>
+
+        <pre class="pseudocodigo">Para i = 1 Hasta 5 Hacer
+    Escribir i
+FinPara</pre>
+
+    </div>
+
+</div>
+
+<!-- ================================================= -->
+<!-- EDITOR -->
+<!-- ================================================= -->
+
+<div class="tab-pane fade" id="editor">
+
+    <div class="card shadow-sm p-4 mb-3">
+
+        <h2>Editor de pseudocódigo</h2>
+
+        <p>
+        Selecciona un reto, analiza el ejemplo y escribe
+        tu propia solución.
+        </p>
+
+        <label class="form-label fw-bold">
+            Selecciona un reto:
+        </label>
+
+        <select id="reto" class="form-select mb-3"
+        onchange="cargarEjemplo()">
+
+        </select>
+
+        <div class="d-flex flex-wrap gap-2 mb-3">
+
+            <button class="btn btn-outline-primary"
+            onclick="cargarEjemplo()">
+                Cargar ejemplo
+            </button>
+
+            <button class="btn btn-outline-secondary"
+            onclick="limpiar()">
+                Limpiar
+            </button>
+
+        </div>
+
+        <label class="form-label fw-bold">
+            Escribe tu algoritmo:
+        </label>
+
+        <textarea id="codigo"
+        class="form-control editor mb-3"
+        placeholder="Algoritmo MiPrograma
+
+    Escribe aquí tus instrucciones
+
+FinAlgoritmo"></textarea>
+
+        <label class="form-label fw-bold">
+            Datos para probar el algoritmo:
+        </label>
+
+        <input type="text" id="datosEditor"
+        class="form-control mb-3"
+        placeholder="Ejemplo: 8,9,10">
+
+        <small class="text-secondary mb-3">
+            Escribe los datos separados por comas.
+            Utiliza los valores indicados en cada reto.
+        </small>
+
+        <div class="d-flex flex-wrap gap-2">
+
+            <button class="btn btn-primary"
+            onclick="revisar()">
+                Revisar algoritmo
+            </button>
+
+            <button class="btn btn-success"
+            onclick="probarEditor()">
+                Ejecutar ejemplo
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm p-4 mb-3">
+
+        <h3>Retroalimentación automática</h3>
+
+        <div id="feedback" class="resultado">
+            Aquí aparecerán las observaciones sobre tu algoritmo.
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm p-4">
+
+        <h3>Resultado de ejecución</h3>
+
+        <div id="resultadoEditor" class="resultado">
+            Esperando ejecución...
+        </div>
+
+    </div>
+
+    <div class="alert alert-info mt-3">
+
+        <b>Nota:</b> este editor realiza una revisión didáctica
+        y simula la ejecución de los ocho ejercicios mediante
+        JavaScript. No es un compilador ni un intérprete completo
+        de PSeInt. Para validar la sintaxis utiliza PSeInt.
+
+    </div>
+
+</div>
+
+<!-- ================================================= -->
+<!-- PRACTICAS -->
+<!-- ================================================= -->
+
+<div class="tab-pane fade" id="practicas">
+
+    <div class="card shadow-sm p-4 mb-3">
+
+        <h2>Laboratorio de prácticas</h2>
+
+        <p>
+        Selecciona un problema. Analiza su planteamiento,
+        identifica las entradas, revisa el pseudocódigo
+        y ejecuta el algoritmo con tus propios datos.
+        </p>
+
+        <label class="form-label fw-bold">
+            Selecciona una práctica:
+        </label>
+
+        <select id="seleccionPractica"
+        class="form-select"
+        onchange="mostrarPractica()">
+
+        </select>
+
+    </div>
+
+    <!-- PLANTEAMIENTO -->
+
+    <div class="card shadow-sm p-4 mb-3">
+
+        <h3 id="tituloPractica">Práctica</h3>
+
+        <p id="descripcionPractica"></p>
+
+        <p>
+            <b>Historia de usuario:</b>
+        </p>
+
+        <p id="historiaPractica"></p>
+
+        <p>
+            <b>Regla de negocio:</b>
+        </p>
+
+        <p id="reglaPractica"></p>
+
+    </div>
+
+    <!-- ENTRADA PROCESO SALIDA -->
+
+    <div class="card shadow-sm p-4 mb-3">
+
+        <h3>Identificación del problema</h3>
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+
+                <div class="bg-primary-subtle rounded p-3 h-100">
+
+                    <h5>Entrada</h5>
+
+                    <p id="entradaPractica" class="mb-0"></p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="bg-warning-subtle rounded p-3 h-100">
+
+                    <h5>Proceso</h5>
+
+                    <p id="procesoPractica" class="mb-0"></p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="bg-success-subtle rounded p-3 h-100">
+
+                    <h5>Salida</h5>
+
+                    <p id="salidaPractica" class="mb-0"></p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PSEUDOCODIGO -->
+
+    <div class="card shadow-sm p-4 mb-3">
+
+        <div class="d-flex justify-content-between flex-wrap gap-2">
+
+            <h3>Pseudocódigo PSeInt</h3>
+
+            <span class="badge text-bg-primary align-self-center">
+                Solución propuesta
+            </span>
+
+        </div>
+
+        <p>
+        Este algoritmo representa la solución del problema.
+        Identifica las variables, instrucciones y estructuras utilizadas.
+        </p>
+
+        <pre id="pseudocodigoPractica"
+        class="pseudocodigo"></pre>
+
+        <button class="btn btn-outline-primary"
+        onclick="copiarPseudocodigo()">
+            Copiar pseudocódigo
+        </button>
+
+    </div>
+
+    <!-- EJECUCION -->
+
+    <div class="card shadow-sm p-4 mb-3">
+
+        <h3>Ejecutar práctica</h3>
+
+        <p id="indicacionesDatos"></p>
+
+        <label class="form-label fw-bold">
+            Introduce los datos:
+        </label>
+
+        <input type="text" id="datosPractica"
+        class="form-control mb-3">
+
+        <small class="text-secondary">
+            Separa los datos con comas cuando sean varios.
+        </small>
+
+        <div class="d-flex flex-wrap gap-2 mt-3">
+
+            <button class="btn btn-success"
+            onclick="ejecutarPractica()">
+                <span>▶</span> Ejecutar algoritmo
+            </button>
+
+            <button class="btn btn-outline-secondary"
+            onclick="restablecerPractica()">
+                Restaurar datos
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- RESULTADO -->
+
+    <div class="card shadow-sm p-4 mb-3">
+
+        <h3>Resultado obtenido</h3>
+
+        <div id="resultadoPractica" class="resultado">
+            Introduce los datos y ejecuta el algoritmo.
+        </div>
+
+    </div>
+
+    <!-- TRAZA -->
+
+    <div class="card shadow-sm p-4">
+
+        <h3>Prueba de escritorio</h3>
+
+        <p>
+        Observa cómo cambian las variables durante
+        la ejecución del algoritmo.
+        </p>
+
+        <div id="trazaPractica" class="resultado">
+            Aquí aparecerá el seguimiento de las operaciones.
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================================================= -->
+<!-- EVALUACION -->
+<!-- ================================================= -->
+
+<div class="tab-pane fade" id="evaluacion">
+
+    <div class="card shadow-sm p-4">
+
+        <h2>Autoevaluación</h2>
+
+        <p>1. ¿Qué representa la entrada de datos?</p>
+
+        <select class="form-select mb-3" id="p1">
+            <option value="">Selecciona</option>
+            <option value="a">El resultado final</option>
+            <option value="b">Los datos que recibe el algoritmo</option>
+            <option value="c">Las operaciones</option>
+        </select>
+
+        <p>2. ¿Qué estructura permite repetir instrucciones?</p>
+
+        <select class="form-select mb-3" id="p2">
+            <option value="">Selecciona</option>
+            <option value="a">Ciclo</option>
+            <option value="b">Variable</option>
+            <option value="c">Condicional</option>
+        </select>
+
+        <p>3. ¿Qué operador obtiene el residuo de una división?</p>
+
+        <select class="form-select mb-3" id="p3">
+            <option value="">Selecciona</option>
+            <option value="a">+</option>
+            <option value="b">/</option>
+            <option value="c">MOD</option>
+        </select>
+
+        <p>4. ¿Qué estructura permite evaluar una condición?</p>
+
+        <select class="form-select mb-3" id="p4">
+            <option value="">Selecciona</option>
+            <option value="a">Leer</option>
+            <option value="b">Si...Entonces</option>
+            <option value="c">Escribir</option>
+        </select>
+
+        <p>5. ¿Qué instrucción permite leer datos?</p>
+
+        <select class="form-select mb-3" id="p5">
+            <option value="">Selecciona</option>
+            <option value="a">Leer</option>
+            <option value="b">Escribir</option>
+            <option value="c">FinSi</option>
+        </select>
+
+        <button class="btn btn-primary"
+        onclick="calificar()">
+            Calificar
+        </button>
+
+        <div id="calificacionQuiz"
+        class="resultado mt-3">
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<footer class="text-center text-secondary py-4">
+
+    Manual didáctico de Fundamentos de Programación
+
+    <br>
+
+    Ingeniería en Tecnologías de la Información e Innovación Digital
+
+</footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// =====================================================
+// CATÁLOGO DE EJERCICIOS
+// =====================================================
+
+const ejercicios = {
+
+promedio: {
+
+titulo: "Reto 1. Promedio de tres calificaciones",
+
+descripcion:
+"El sistema necesita calcular el promedio de tres calificaciones de un estudiante.",
+
+historia:
+"Como estudiante, quiero calcular mi promedio para conocer mi resultado final.",
+
+regla:
+"El promedio se obtiene sumando las tres calificaciones y dividiendo entre tres. Los valores deben estar entre 0 y 10.",
+
+entrada: "Tres calificaciones.",
+
+proceso: "Sumar las calificaciones y dividir entre tres.",
+
+salida: "Promedio obtenido.",
+
+datos: "8,9,10",
+
+indicaciones: "Introduce tres calificaciones entre 0 y 10 separadas por comas.",
+
+pseudocodigo: `Algoritmo PromedioTres
+
+    Definir cal1, cal2, cal3, promedio Como Real
+
+    Leer cal1
+    Leer cal2
+    Leer cal3
+
+    promedio = (cal1 + cal2 + cal3) / 3
+
+    Escribir "Promedio: ", promedio
+
+FinAlgoritmo`,
+
+requisitos: ["algoritmo", "leer", "promedio", "escribir", "finalgoritmo"],
+
+ejecutar: function(v) {
+
+    if(v.length !== 3 || v.some(n => n < 0 || n > 10))
+        throw "Ingresa exactamente tres calificaciones entre 0 y 10.";
+
+    const promedio = v.reduce((a,b) => a+b,0) / 3;
+
+    return {
+        resultado: "Promedio: " + promedio.toFixed(2),
+        traza:
+        "cal1 = " + v[0] +
+        "\ncal2 = " + v[1] +
+        "\ncal3 = " + v[2] +
+        "\n\nSuma = " + v.reduce((a,b)=>a+b,0) +
+        "\nPromedio = Suma / 3" +
+        "\nPromedio = " + promedio.toFixed(2)
+    };
+
+}
+
+},
+
+par: {
+
+titulo: "Reto 2. Número par o impar",
+
+descripcion:
+"Un programa necesita identificar si un número entero es par o impar.",
+
+historia:
+"Como usuario, quiero ingresar un número y saber si es par o impar.",
+
+regla:
+"Si el residuo de dividir el número entre dos es cero, es par. En caso contrario, es impar.",
+
+entrada: "Un número entero.",
+
+proceso: "Calcular el residuo mediante MOD y evaluar la condición.",
+
+salida: "Mensaje indicando si es par o impar.",
+
+datos: "8",
+
+indicaciones: "Introduce un número entero.",
+
+pseudocodigo: `Algoritmo NumeroPar
+
+    Definir numero Como Entero
+
+    Leer numero
+
+    Si numero MOD 2 = 0 Entonces
+
+        Escribir "Es par"
+
+    SiNo
+
+        Escribir "Es impar"
+
+    FinSi
+
+FinAlgoritmo`,
+
+requisitos: ["algoritmo", "leer", "mod", "si", "entonces", "sino", "finsi", "escribir", "finalgoritmo"],
+
+ejecutar: function(v) {
+
+    if(v.length !== 1 || !Number.isInteger(v[0]))
+        throw "Ingresa un número entero.";
+
+    const residuo = v[0] % 2;
+
+    return {
+        resultado: residuo === 0 ? "El número es PAR." : "El número es IMPAR.",
+        traza:
+        "numero = " + v[0] +
+        "\nnumero MOD 2 = " + residuo +
+        "\n\n¿Residuo = 0?" +
+        "\n" + (residuo === 0 ? "Verdadero: Es par." : "Falso: Es impar.")
+    };
+
+}
+
+},
+
+suma: {
+
+titulo: "Reto 3. Suma de 1 hasta N",
+
+descripcion:
+"Se requiere calcular la suma de todos los números enteros desde uno hasta N.",
+
+historia:
+"Como usuario, quiero ingresar un número y conocer la suma de los números anteriores hasta ese valor.",
+
+regla:
+"El algoritmo inicia suma en cero y acumula los números desde uno hasta N. N debe ser positivo.",
+
+entrada: "Un número entero N.",
+
+proceso: "Utilizar un ciclo Para y acumular los valores.",
+
+salida: "Suma total.",
+
+datos: "4",
+
+indicaciones: "Introduce un número entero positivo.",
+
+pseudocodigo: `Algoritmo SumarHastaN
+
+    Definir n, i, suma Como Entero
+
+    Leer n
+
+    suma = 0
+
+    Para i = 1 Hasta n Hacer
+
+        suma = suma + i
+
+    FinPara
+
+    Escribir "Suma: ", suma
+
+FinAlgoritmo`,
+
+requisitos: ["algoritmo", "leer", "suma", "para", "hasta", "finpara", "escribir", "finalgoritmo"],
+
+ejecutar: function(v) {
+
+    if(v.length !== 1 || !Number.isInteger(v[0]) || v[0] < 1 || v[0] > 1000)
+        throw "Ingresa un entero entre 1 y 1000.";
+
+    let suma = 0;
+    let traza = "n = " + v[0] + "\nsuma = 0\n\n";
+
+    for(let i=1; i<=v[0]; i++) {
+        suma += i;
+        traza += "i = " + i + " | suma = " + suma + "\n";
+    }
+
+    return {
+        resultado: "Suma total: " + suma,
+        traza: traza
+    };
+
+}
+
+},
+
+mayor: {
+
+titulo: "Reto 4. Encontrar el mayor de tres números",
+
+descripcion:
+"Se necesita comparar tres números para identificar cuál es el mayor.",
+
+historia:
+"Como usuario, quiero ingresar tres números y conocer el valor mayor.",
+
+regla:
+"El algoritmo compara los tres valores y determina el mayor. También contempla números iguales.",
+
+entrada: "Tres números.",
+
+proceso: "Comparar los valores utilizando estructuras condicionales.",
+
+salida: "Número mayor.",
+
+datos: "15,8,20",
+
+indicaciones: "Introduce tres números separados por comas.",
+
+pseudocodigo: `Algoritmo NumeroMayor
+
+    Definir a, b, c, mayor Como Real
+
+    Leer a, b, c
+
+    mayor = a
+
+    Si b > mayor Entonces
+        mayor = b
+    FinSi
+
+    Si c > mayor Entonces
+        mayor = c
+    FinSi
+
+    Escribir "Mayor: ", mayor
+
+FinAlgoritmo`,
+
+requisitos: ["algoritmo", "leer", "mayor", "si", "entonces", "finsi", "escribir", "finalgoritmo"],
+
+ejecutar: function(v) {
+
+    if(v.length !== 3)
+        throw "Ingresa tres números.";
+
+    let mayor = v[0];
+
+    let traza = "a = " + v[0] +
+                "\nb = " + v[1] +
+                "\nc = " + v[2] +
+                "\n\nmayor = a = " + mayor + "\n";
+
+    if(v[1] > mayor) {
+        mayor = v[1];
+        traza += "b > mayor: Verdadero\nmayor = " + mayor + "\n";
+    } else {
+        traza += "b > mayor: Falso\n";
+    }
+
+    if(v[2] > mayor) {
+        mayor = v[2];
+        traza += "c > mayor: Verdadero\nmayor = " + mayor + "\n";
+    } else {
+        traza += "c > mayor: Falso\n";
+    }
+
+    return {
+        resultado: "El número mayor es: " + mayor,
+        traza: traza
+    };
+
+}
+
+},
+
+boletos: {
+
+titulo: "Reto 5. Venta de boletos",
+
+descripcion:
+"Un centro recreativo vende boletos a $45. Si se compran cinco o más, aplica un descuento del 10%.",
+
+historia:
+"Como cliente, quiero conocer el total de mi compra y el descuento aplicado.",
+
+regla:
+"Cada boleto cuesta $45. Se aplica un descuento del 10% cuando la cantidad es igual o mayor a cinco.",
+
+entrada: "Cantidad de boletos.",
+
+proceso: "Calcular subtotal, evaluar descuento y obtener total.",
+
+salida: "Subtotal, descuento y total a pagar.",
+
+datos: "5",
+
+indicaciones: "Introduce una cantidad entera de boletos mayor que cero.",
+
+pseudocodigo: `Algoritmo VentaBoletos
+
+    Definir cantidad Como Entero
+    Definir subtotal, descuento, total Como Real
+
+    Leer cantidad
+
+    subtotal = cantidad * 45
+    descuento = 0
+
+    Si cantidad >= 5 Entonces
+
+        descuento = subtotal * 0.10
+
+    FinSi
+
+    total = subtotal - descuento
+
+    Escribir "Subtotal: ", subtotal
+    Escribir "Descuento: ", descuento
+    Escribir "Total: ", total
+
+FinAlgoritmo`,
+
+requisitos: ["algoritmo", "leer", "subtotal", "descuento", "si", "entonces", "finsi", "total", "escribir", "finalgoritmo"],
+
+ejecutar: function(v) {
+
+    if(v.length !== 1 || !Number.isInteger(v[0]) || v[0] < 1)
+        throw "Ingresa una cantidad entera mayor que cero.";
+
+    const subtotal = v[0] * 45;
+    const descuento = v[0] >= 5 ? subtotal * 0.10 : 0;
+    const total = subtotal - descuento;
+
+    return {
+        resultado:
+        "Cantidad: " + v[0] +
+        "\nSubtotal: $" + subtotal.toFixed(2) +
+        "\nDescuento: $" + descuento.toFixed(2) +
+        "\nTOTAL: $" + total.toFixed(2),
+
+        traza:
+        "cantidad = " + v[0] +
+        "\nsubtotal = " + v[0] + " * 45 = " + subtotal +
+        "\ndescuento = 0" +
+        "\n\n¿cantidad >= 5?" +
+        "\n" + (v[0] >= 5 ? "Verdadero" : "Falso") +
+        "\nDescuento = $" + descuento.toFixed(2) +
+        "\n\nTotal = subtotal - descuento" +
+        "\nTotal = $" + total.toFixed(2)
+    };
+
+}
+
+},
+
+tabla: {
+
+titulo: "Reto 6. Tabla de multiplicar",
+
+descripcion:
+"Se requiere generar la tabla de multiplicar de un número del uno al diez.",
+
+historia:
+"Como estudiante, quiero generar la tabla de multiplicar de un número para practicar operaciones aritméticas.",
+
+regla:
+"El algoritmo multiplica el número ingresado por los valores del uno al diez.",
+
+entrada: "Un número entero.",
+
+proceso: "Utilizar un ciclo Para y realizar diez multiplicaciones.",
+
+salida: "Tabla de multiplicar.",
+
+datos: "5",
+
+indicaciones: "Introduce un número entero.",
+
+pseudocodigo: `Algoritmo TablaMultiplicar
+
+    Definir numero, i, resultado Como Entero
+
+    Leer numero
+
+    Para i = 1 Hasta 10 Hacer
+
+        resultado = numero * i
+
+        Escribir numero, " x ", i, " = ", resultado
+
+    FinPara
+
+FinAlgoritmo`,
+
+requisitos: ["algoritmo", "leer", "para", "hasta", "finpara", "resultado", "escribir", "finalgoritmo"],
+
+ejecutar: function(v) {
+
+    if(v.length !== 1 || !Number.isInteger(v[0]))
+        throw "Ingresa un número entero.";
+
+    let salida = "";
+    let traza = "";
+
+    for(let i=1; i<=10; i++) {
+
+        let resultado = v[0] * i;
+
+        salida += v[0] + " x " + i + " = " + resultado + "\n";
+
+        traza += "i = " + i +
+        " | resultado = " + v[0] + " * " + i +
+        " = " + resultado + "\n";
+
+    }
+
+    return {
+        resultado: salida,
+        traza: traza
+    };
+
+}
+
+},
+
+factorial: {
+
+titulo: "Reto 7. Factorial de un número",
+
+descripcion:
+"Se necesita calcular el factorial de un número entero no negativo.",
+
+historia:
+"Como usuario, quiero conocer el factorial de un número para resolver un problema matemático.",
+
+regla:
+"El factorial se obtiene multiplicando todos los números enteros positivos desde uno hasta N. El factorial de cero es uno.",
+
+entrada: "Un número entero entre cero y veinte.",
+
+proceso: "Inicializar factorial en uno y utilizar un ciclo Para.",
+
+salida: "Factorial calculado.",
+
+datos: "5",
+
+indicaciones: "Introduce un entero entre 0 y 20.",
+
+pseudocodigo: `Algoritmo Factorial
+
+    Definir n, i, factorial Como Entero
+
+    Leer n
+
+    factorial = 1
+
+    Para i = 1 Hasta n Hacer
+
+        factorial = factorial * i
+
+    FinPara
+
+    Escribir "Factorial: ", factorial
+
+FinAlgoritmo`,
+
+requisitos: ["algoritmo", "leer", "factorial", "para", "hasta", "finpara", "escribir", "finalgoritmo"],
+
+ejecutar: function(v) {
+
+    if(v.length !== 1 || !Number.isInteger(v[0]) || v[0] < 0 || v[0] > 20)
+        throw "Ingresa un entero entre 0 y 20.";
+
+    let factorial = 1;
+    let traza = "factorial = 1\n\n";
+
+    for(let i=1; i<=v[0]; i++) {
+        factorial *= i;
+        traza += "i = " + i +
+        " | factorial = " + factorial + "\n";
+    }
+
+    return {
+        resultado: "Factorial de " + v[0] + ": " + factorial,
+        traza: traza
+    };
+
+}
+
+},
+
+positivos: {
+
+titulo: "Reto 8. Contar números positivos",
+
+descripcion:
+"Un programa recibe cinco números y determina cuántos son positivos.",
+
+historia:
+"Como usuario, quiero ingresar cinco números y conocer cuántos son positivos.",
+
+regla:
+"Un número es positivo cuando es mayor que cero. Se deben ingresar exactamente cinco números.",
+
+entrada: "Cinco números.",
+
+proceso: "Recorrer los números y acumular aquellos mayores que cero.",
+
+salida: "Cantidad de números positivos.",
+
+datos: "4,-2,8,0,5",
+
+indicaciones: "Introduce exactamente cinco números separados por comas.",
+
+pseudocodigo: `Algoritmo ContarPositivos
+
+    Definir numero, i, contador Como Entero
+
+    contador = 0
+
+    Para i = 1 Hasta 5 Hacer
+
+        Leer numero
+
+        Si numero > 0 Entonces
+
+            contador = contador + 1
+
+        FinSi
+
+    FinPara
+
+    Escribir "Positivos: ", contador
+
+FinAlgoritmo`,
+
+requisitos: ["algoritmo", "leer", "contador", "para", "hasta", "finpara", "si", "entonces", "finsi", "escribir", "finalgoritmo"],
+
+ejecutar: function(v) {
+
+    if(v.length !== 5)
+        throw "Debes ingresar exactamente cinco números.";
+
+    let contador = 0;
+    let traza = "contador = 0\n\n";
+
+    v.forEach((numero,i) => {
+
+        traza += "Número " + (i+1) + " = " + numero;
+
+        if(numero > 0) {
+            contador++;
+            traza += " | Positivo | contador = " + contador;
+        } else {
+            traza += " | No es positivo";
+        }
+
+        traza += "\n";
+
+    });
+
+    return {
+        resultado: "Cantidad de números positivos: " + contador,
+        traza: traza
+    };
+
+}
+
+}
+
+};
+
+
+// =====================================================
+// INICIALIZAR SELECTORES
+// =====================================================
+
+function inicializar() {
+
+    const reto = document.getElementById("reto");
+    const practica = document.getElementById("seleccionPractica");
+
+    for(const id in ejercicios) {
+
+        const opcion1 = document.createElement("option");
+        opcion1.value = id;
+        opcion1.textContent = ejercicios[id].titulo;
+        reto.appendChild(opcion1);
+
+        const opcion2 = document.createElement("option");
+        opcion2.value = id;
+        opcion2.textContent = ejercicios[id].titulo;
+        practica.appendChild(opcion2);
+
+    }
+
+    cargarEjemplo();
+    mostrarPractica();
+
+}
+
+
+// =====================================================
+// CARGAR EJEMPLO EN EDITOR
+// =====================================================
+
+function cargarEjemplo() {
+
+    const id = document.getElementById("reto").value;
+    const ejercicio = ejercicios[id];
+
+    document.getElementById("codigo").value =
+        ejercicio.pseudocodigo;
+
+    document.getElementById("datosEditor").value =
+        ejercicio.datos;
+
+    document.getElementById("feedback").textContent =
+        "Ejemplo cargado. Analiza las instrucciones y estructuras.";
+
+    document.getElementById("resultadoEditor").textContent =
+        "Presiona Ejecutar ejemplo para comprobar el algoritmo.";
+
+}
+
+
+// =====================================================
+// LIMPIAR EDITOR
+// =====================================================
+
+function limpiar() {
+
+    document.getElementById("codigo").value = "";
+
+    document.getElementById("feedback").textContent =
+        "Editor limpio. Escribe tu algoritmo.";
+
+    document.getElementById("resultadoEditor").textContent =
+        "Esperando ejecución.";
+
+}
+
+
+// =====================================================
+// REVISAR ALGORITMO
+// =====================================================
+
+function revisar() {
+
+    const id = document.getElementById("reto").value;
+
+    const codigo = document.getElementById("codigo")
+        .value.toLowerCase();
+
+    const salida = document.getElementById("feedback");
+
+    if(codigo.trim() === "") {
+        salida.textContent = "Escribe un algoritmo antes de revisarlo.";
+        return;
+    }
+
+    const faltantes = ejercicios[id].requisitos.filter(
+        palabra => !codigo.includes(palabra)
+    );
+
+    if(faltantes.length === 0) {
+
+        salida.textContent =
+        "¡Excelente! Se identificaron los elementos básicos esperados.\n\n" +
+        "Recuerda verificar que las variables y operaciones sean correctas.\n" +
+        "La revisión de palabras clave no garantiza que el algoritmo sea correcto.";
+
+    } else {
+
+        salida.textContent =
+        "Debes revisar los siguientes elementos:\n\n" +
+        faltantes.map(x => "• " + x).join("\n") +
+        "\n\nCompara tu solución con el pseudocódigo de referencia.";
+
+    }
+
+}
+
+
+// =====================================================
+// FUNCION COMUN PARA EJECUTAR
+// =====================================================
+
+function ejecutarAlgoritmo(id, datos) {
+
+    const valores = datos.split(",").map(x => Number(x.trim()));
+
+    if(valores.some(x => !Number.isFinite(x)))
+        throw "Los datos deben ser valores numéricos válidos.";
+
+    return ejercicios[id].ejecutar(valores);
+
+}
+
+
+// =====================================================
+// EJECUTAR DESDE EDITOR
+// =====================================================
+
+function probarEditor() {
+
+    const id = document.getElementById("reto").value;
+    const datos = document.getElementById("datosEditor").value;
+
+    const salida = document.getElementById("resultadoEditor");
+
+    try {
+
+        const resultado = ejecutarAlgoritmo(id,datos);
+
+        salida.textContent =
+        resultado.resultado +
+        "\n\nPRUEBA DE ESCRITORIO\n\n" +
+        resultado.traza;
+
+    } catch(error) {
+
+        salida.textContent = "Error: " + error;
+
+    }
+
+}
+
+
+// =====================================================
+// MOSTRAR PRACTICA
+// =====================================================
+
+function mostrarPractica() {
+
+    const id = document.getElementById("seleccionPractica").value;
+
+    const e = ejercicios[id];
+
+    document.getElementById("tituloPractica").textContent =
+        e.titulo;
+
+    document.getElementById("descripcionPractica").textContent =
+        e.descripcion;
+
+    document.getElementById("historiaPractica").textContent =
+        e.historia;
+
+    document.getElementById("reglaPractica").textContent =
+        e.regla;
+
+    document.getElementById("entradaPractica").textContent =
+        e.entrada;
+
+    document.getElementById("procesoPractica").textContent =
+        e.proceso;
+
+    document.getElementById("salidaPractica").textContent =
+        e.salida;
+
+    document.getElementById("pseudocodigoPractica").textContent =
+        e.pseudocodigo;
+
+    document.getElementById("indicacionesDatos").textContent =
+        e.indicaciones;
+
+    document.getElementById("datosPractica").value =
+        e.datos;
+
+    document.getElementById("resultadoPractica").textContent =
+        "Introduce los datos y ejecuta el algoritmo.";
+
+    document.getElementById("trazaPractica").textContent =
+        "Aquí aparecerá el seguimiento de las variables.";
+
+}
+
+
+// =====================================================
+// EJECUTAR PRACTICA
+// =====================================================
+
+function ejecutarPractica() {
+
+    const id = document.getElementById("seleccionPractica").value;
+
+    const datos = document.getElementById("datosPractica").value;
+
+    const resultado = document.getElementById("resultadoPractica");
+
+    const traza = document.getElementById("trazaPractica");
+
+    try {
+
+        const ejecucion = ejecutarAlgoritmo(id,datos);
+
+        resultado.textContent =
+        "EJECUCIÓN CORRECTA\n\n" + ejecucion.resultado;
+
+        traza.textContent = ejecucion.traza;
+
+    } catch(error) {
+
+        resultado.textContent = "No se pudo ejecutar el algoritmo.\n\n" + error;
+
+        traza.textContent =
+        "Corrige los datos de entrada y vuelve a intentarlo.";
+
+    }
+
+}
+
+
+// =====================================================
+// RESTABLECER PRACTICA
+// =====================================================
+
+function restablecerPractica() {
+
+    mostrarPractica();
+
+}
+
+
+// =====================================================
+// COPIAR PSEUDOCODIGO
+// =====================================================
+
+function copiarPseudocodigo() {
+
+    const texto = document.getElementById("pseudocodigoPractica").textContent;
+
+    navigator.clipboard.writeText(texto)
+        .then(() => alert("Pseudocódigo copiado correctamente."))
+        .catch(() => alert("No fue posible copiar el texto. Selecciónalo manualmente."));
+
+}
+
+
+// =====================================================
+// AUTOEVALUACION
+// =====================================================
+
+function calificar() {
+
+    const respuestas = {
+        p1: "b",
+        p2: "a",
+        p3: "c",
+        p4: "b",
+        p5: "a"
+    };
+
+    let puntos = 0;
+    let contestadas = 0;
+
+    for(const pregunta in respuestas) {
+
+        const valor = document.getElementById(pregunta).value;
+
+        if(valor !== "") contestadas++;
+
+        if(valor === respuestas[pregunta]) puntos++;
+
+    }
+
+    const porcentaje = (puntos / 5) * 100;
+
+    let mensaje = "";
+
+    if(porcentaje >= 80) {
+        mensaje = "¡Excelente trabajo!";
+    } else if(porcentaje >= 60) {
+        mensaje = "Buen avance. Continúa practicando.";
+    } else {
+        mensaje = "Necesitas reforzar los conceptos.";
+    }
+
+    document.getElementById("calificacionQuiz").textContent =
+
+        "Respuestas correctas: " + puntos + " de 5." +
+        "\nPreguntas contestadas: " + contestadas + " de 5." +
+        "\nCalificación: " + porcentaje + "%" +
+        "\n" + mensaje;
+
+}
+
+
+// =====================================================
+// INICIAR LABORATORIO
+// =====================================================
+
+inicializar();
+
+</script>
+
+</body>
+</html>

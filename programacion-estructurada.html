@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de Programación Estructurada</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    background: #f3f6fa;
+    font-family: Arial, sans-serif;
+}
+.navbar { background: #123b63; }
+.hero {
+    background: linear-gradient(120deg,#123b63,#087e8b);
+    color: white;
+    padding: 45px 25px;
+    border-radius: 15px;
+}
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+}
+h2,h3 { color: #123b63; }
+.unit {
+    border-left: 5px solid #0d9488;
+    padding: 15px;
+    background: #e8f5f3;
+    border-radius: 6px;
+}
+pre {
+    background: #172b42;
+    color: #e8f1fb;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+footer {
+    background: #123b63;
+    color: white;
+    padding: 20px;
+}
+@media print {
+    .navbar,.no-print,footer {display:none!important;}
+    body {background:white;}
+    .tab-pane {display:block!important;opacity:1!important;}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+<a class="navbar-brand fw-bold" href="#">PROGRAMACIÓN ESTRUCTURADA</a>
+<button class="navbar-toggler" data-bs-toggle="collapse"
+data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#unidades">Unidades</a></li>
+<li class="nav-item"><a class="nav-link" href="#taller">Taller</a></li>
+<li class="nav-item"><a class="nav-link" href="#evaluacion">Evaluación</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<div class="container py-4">
+
+<header class="hero mb-4">
+<h1>Manual de Programación Estructurada</h1>
+<h5>Ingeniería en Tecnologías de la Información e Innovación Digital</h5>
+<h5>Profesora AGV</h5>
+<p class="mt-3">
+Aprende a analizar problemas, diseñar algoritmos
+y construir soluciones mediante Java.
+</p>
+<span class="badge bg-light text-dark">PSeInt</span>
+<span class="badge bg-light text-dark">Java</span>
+<span class="badge bg-light text-dark">Aprendizaje práctico</span>
+</header>
+
+<section class="card p-4 mb-4">
+<h2>Propósito</h2>
+<p>
+Desarrollar habilidades para resolver problemas mediante
+algoritmos, estructuras de control, métodos, arreglos y archivos.
+</p>
+<div class="unit">
+<b>Metodología:</b>
+Concepto → Ejemplo → Análisis → Práctica →
+Prueba de escritorio → Evidencia.
+</div>
+</section>
+
+<section id="unidades" class="mb-4">
+<h2>Unidades de aprendizaje</h2>
+
+<ul class="nav nav-pills gap-2 mb-3 no-print"
+id="tabs">
+<li class="nav-item">
+<button class="nav-link active" data-bs-toggle="pill"
+data-bs-target="#u1">UA I</button>
+</li>
+<li class="nav-item">
+<button class="nav-link" data-bs-toggle="pill"
+data-bs-target="#u2">UA II</button>
+</li>
+<li class="nav-item">
+<button class="nav-link" data-bs-toggle="pill"
+data-bs-target="#u3">UA III</button>
+</li>
+<li class="nav-item">
+<button class="nav-link" data-bs-toggle="pill"
+data-bs-target="#u4">UA IV</button>
+</li>
+</ul>
+
+<div class="tab-content">
+
+<div class="tab-pane fade show active" id="u1">
+<div class="card p-4">
+<h3>UA I. Introducción</h3>
+<p>Algoritmos, variables, constantes, operadores
+y expresiones.</p>
+<h5>Ejemplo: calcular una compra</h5>
+<pre>
+Algoritmo Compra
+    Leer cantidad
+    Leer precio
+    total <- cantidad * precio
+    Escribir total
+FinAlgoritmo
+</pre>
+<h5>Práctica</h5>
+<p>Desarrolla un programa que calcule el importe
+de una compra y aplique un descuento del 5%
+cuando supere $1,000.</p>
+<div class="unit">
+<b>Actividad:</b> El robot humano.
+Un estudiante ejecuta instrucciones y otro
+debe diseñarlas correctamente.
+</div>
+</div>
+</div>
+
+<div class="tab-pane fade" id="u2">
+<div class="card p-4">
+<h3>UA II. Estructuras de Control</h3>
+<p>Selección y repetición.</p>
+<h5>Estructuras</h5>
+<ul>
+<li>if / else</li>
+<li>switch</li>
+<li>Operador ternario</li>
+<li>for</li>
+<li>while</li>
+<li>do-while</li>
+<li>Operadores lógicos</li>
+</ul>
+<h5>Ejemplo Java</h5>
+<pre>
+if (calificacion >= 8) {
+    System.out.println("Acreditado");
+} else {
+    System.out.println("No acreditado");
+}
+</pre>
+<h5>Práctica</h5>
+<p>Construye un menú de cafetería utilizando
+switch y do-while. Permite seleccionar varios
+productos y calcular el total.</p>
+<div class="unit">
+<b>Actividad:</b> Carrera de decisiones.
+Identifica la estructura adecuada para
+resolver cada situación.
+</div>
+</div>
+</div>
+
+<div class="tab-pane fade" id="u3">
+<div class="card p-4">
+<h3>UA III. Subprogramas y Recursividad</h3>
+<p>Métodos, parámetros, retorno y modularidad.</p>
+<h5>Ejemplo Java</h5>
+<pre>
+public static double calcularArea(
+    double base, double altura) {
+
+    return base * altura;
+}
+
+public static void main(String[] args) {
+    double resultado = calcularArea(5,4);
+    System.out.println(resultado);
+}
+</pre>
+<h5>Práctica</h5>
+<p>Construye métodos para sumar, restar,
+multiplicar y dividir dos números.</p>
+<div class="unit">
+<b>Actividad:</b> Divide y vencerás.
+Descompón un problema en tareas pequeñas
+y representa cada tarea mediante un método.
+</div>
+</div>
+</div>
+
+<div class="tab-pane fade" id="u4">
+<div class="card p-4">
+<h3>UA IV. Arreglos y Archivos</h3>
+<p>Almacenamiento, recorridos y persistencia.</p>
+<h5>Ejemplo Java</h5>
+<pre>
+double[] notas = {8.5,9,7.5};
+double suma = 0;
+
+for(int i=0; i<notas.length; i++) {
+    suma += notas[i];
+}
+
+double promedio = suma / notas.length;
+System.out.println(promedio);
+</pre>
+<h5>Práctica</h5>
+<p>Registra cinco calificaciones en un arreglo,
+calcula promedio, mayor y menor, y guarda
+los resultados en un archivo de texto.</p>
+<div class="unit">
+<b>Actividad:</b> Detective de datos.
+Encuentra valores, repeticiones y resultados
+en un conjunto de números.
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="taller" class="card p-4 mb-4">
+<h2>Mini taller integrador</h2>
+<h4>Sistema de gestión de actividades</h4>
+<p><b>Historia de usuario:</b> Como docente,
+quiero registrar actividades académicas para
+consultar su estado de entrega.</p>
+<h5>Requerimientos</h5>
+<ol>
+<li>Registrar actividades.</li>
+<li>Consultar actividades.</li>
+<li>Modificar estado.</li>
+<li>Mostrar resumen.</li>
+<li>Guardar información en archivo.</li>
+</ol>
+<h5>Desarrollo incremental</h5>
+<table class="table table-bordered">
+<tr><th>Corte</th><th>Contenido</th></tr>
+<tr><td>1</td><td>Variables y captura</td></tr>
+<tr><td>2</td><td>Menús y ciclos</td></tr>
+<tr><td>3</td><td>Arreglos</td></tr>
+<tr><td>4</td><td>Métodos</td></tr>
+<tr><td>5</td><td>Archivos</td></tr>
+</table>
+</section>
+
+<section class="card p-4 mb-4">
+<h2>Autoevaluación interactiva</h2>
+<p>Selecciona la respuesta correcta.</p>
+
+<div id="quiz"></div>
+
+<button class="btn btn-primary mt-3"
+onclick="calificar()">Calificar</button>
+
+<div id="resultado" class="mt-3 fw-bold"></div>
+</section>
+
+<section id="evaluacion" class="card p-4 mb-4">
+<h2>Lista de cotejo</h2>
+<p>Marca los criterios que has cumplido.</p>
+
+<div id="lista"></div>
+
+<div class="progress mt-3">
+<div id="avance" class="progress-bar"
+style="width:0%">0%</div>
+</div>
+
+<p id="porcentaje" class="mt-2">0% completado</p>
+</section>
+
+<div class="text-center mb-4 no-print">
+<button class="btn btn-success"
+onclick="window.print()">
+Imprimir / Guardar PDF
+</button>
+</div>
+
+</div>
+
+<footer class="text-center">
+<p class="mb-1">Programación Estructurada</p>
+<small>
+Ingeniería en Tecnologías de la Información
+e Innovación Digital
+</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// BANCO DE PREGUNTAS
+const preguntas = [
+{
+p:"¿Qué es un algoritmo?",
+o:["Un lenguaje","Una secuencia de pasos",
+"Una computadora"],
+r:1
+},
+{
+p:"¿Qué estructura permite repetir instrucciones?",
+o:["if","switch","while"],
+r:2
+},
+{
+p:"¿Qué palabra devuelve un resultado en Java?",
+o:["return","break","continue"],
+r:0
+},
+{
+p:"¿En qué índice comienza un arreglo?",
+o:["1","0","-1"],
+r:1
+},
+{
+p:"¿Qué estructura permite seleccionar varias opciones?",
+o:["switch","for","return"],
+r:0
+}
+];
+
+// GENERAR CUESTIONARIO
+const contenedor = document.getElementById("quiz");
+
+preguntas.forEach((q,i)=>{
+    let html = `<div class="mb-3">
+    <b>${i+1}. ${q.p}</b>`;
+
+    q.o.forEach((op,j)=>{
+        html += `
+        <div class="form-check">
+        <input class="form-check-input"
+        type="radio" name="p${i}" value="${j}">
+        <label class="form-check-label">${op}</label>
+        </div>`;
+    });
+
+    html += "</div>";
+    contenedor.innerHTML += html;
+});
+
+// CALIFICAR
+function calificar() {
+    let puntos = 0;
+
+    preguntas.forEach((q,i)=>{
+        const r = document.querySelector(
+            `input[name="p${i}"]:checked`
+        );
+
+        if(r && Number(r.value) === q.r) {
+            puntos++;
+        }
+    });
+
+    document.getElementById("resultado").innerText =
+        `Resultado: ${puntos} de ${preguntas.length} aciertos.`;
+}
+
+// LISTA DE COTEJO
+const criterios = [
+"Identifico el problema.",
+"Defino entradas, procesos y salidas.",
+"Elaboro pseudocódigo.",
+"Utilizo correctamente Java.",
+"Realizo pruebas de escritorio.",
+"Explico mi solución."
+];
+
+const lista = document.getElementById("lista");
+
+criterios.forEach((c,i)=>{
+    lista.innerHTML += `
+    <div class="form-check mb-2">
+    <input class="form-check-input"
+    type="checkbox" onchange="actualizar()"
+    id="c${i}">
+    <label class="form-check-label" for="c${i}">
+    ${c}
+    </label>
+    </div>`;
+});
+
+// ACTUALIZAR AVANCE
+function actualizar() {
+    const total = criterios.length;
+
+    const completados = document.querySelectorAll(
+        '#lista input:checked'
+    ).length;
+
+    const porcentaje =
+        Math.round(completados / total * 100);
+
+    document.getElementById("avance").style.width =
+        porcentaje + "%";
+
+    document.getElementById("avance").innerText =
+        porcentaje + "%";
+
+    document.getElementById("porcentaje").innerText =
+        porcentaje + "% completado";
+}
+
+</script>
+
+</body>
+</html>

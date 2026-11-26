@@ -3,190 +3,556 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Innovación didáctica | Recursos interactivos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<title>AGV - Entrevista - Promoción PTC Titular B | UTN</title>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
-:root {
-    --azul: #12345b;
-    --acento: #13a89e;
-    --fondo: #f2f6fa;
+:root{
+    --fondo:#081321;
+    --panel:#101f32;
+    --panel2:#152941;
+    --texto:#f3f7fc;
+    --suave:#a9bbcf;
+    --cyan:#36d6e7;
+    --violeta:#a78bfa;
+    --verde:#55dfad;
+    --linea:rgba(255,255,255,.12);
 }
 
-body {
-    background: var(--fondo);
-    font-family: Arial, sans-serif;
-    color: #263746;
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:var(--fondo);
+    color:var(--texto);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    overflow:hidden;
 }
 
-.slide {
-    max-width: 1200px;
-    min-height: 680px;
-    margin: 25px auto;
-    padding: 38px 45px;
-    background: white;
-    border-radius: 18px;
-    box-shadow: 0 8px 35px #00000012;
+.presentation{
+    min-height:100vh;
+    position:relative;
+    background:
+    radial-gradient(circle at 85% 15%,rgba(54,214,231,.12),transparent 28%),
+    radial-gradient(circle at 10% 85%,rgba(167,139,250,.12),transparent 30%),
+    var(--fondo);
 }
 
-.etiqueta {
-    color: var(--acento);
-    font-weight: bold;
-    letter-spacing: 2px;
-    font-size: 13px;
+.slide{
+    display:none;
+    min-height:100vh;
+    padding:5vh 7vw 100px;
+    animation:entrada .45s ease;
 }
 
-h1 {
-    color: var(--azul);
-    font-weight: 800;
+.slide.active{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
 }
 
-.subtitulo {
-    color: #687b8c;
-    font-size: 17px;
+@keyframes entrada{
+    from{opacity:0;transform:translateY(12px)}
+    to{opacity:1;transform:translateY(0)}
 }
 
-.material {
-    border: 1px solid #e1e8ef;
-    border-radius: 14px;
-    padding: 17px;
-    height: 100%;
-    transition: .25s;
+.eyebrow{
+    color:var(--cyan);
+    font-size:.82rem;
+    font-weight:700;
+    letter-spacing:3px;
+    text-transform:uppercase;
 }
 
-.material:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px #12345b18;
+h1{
+    font-size:clamp(2.5rem,6vw,5.5rem);
+    line-height:1.05;
+    font-weight:800;
+    letter-spacing:-2px;
 }
 
-.numero {
-    font-size: 12px;
-    font-weight: bold;
-    color: var(--acento);
+h2{
+    font-size:clamp(2rem,4vw,3.5rem);
+    font-weight:800;
+    letter-spacing:-1px;
+    margin:12px 0 30px;
 }
 
-.material h3 {
-    color: var(--azul);
-    font-weight: bold;
-    font-size: 19px;
-    min-height: 45px;
+h3{
+    font-weight:750;
+    font-size:1.2rem;
 }
 
-.material p {
-    color: #687b8c;
-    font-size: 13px;
-    min-height: 52px;
+p{
+    color:var(--suave);
+    line-height:1.65;
 }
 
+.acento{color:var(--cyan)}
+.violeta{color:var(--violeta)}
+.verde{color:var(--verde)}
+
+.subtitulo{
+    font-size:clamp(1.1rem,2vw,1.5rem);
+    max-width:800px;
+    color:var(--suave);
+}
+
+.panel{
+    background:linear-gradient(145deg,var(--panel),var(--panel2));
+    border:1px solid var(--linea);
+    border-radius:20px;
+    padding:24px;
+    height:100%;
+    transition:.25s;
+}
+
+.panel:hover{
+    border-color:rgba(54,214,231,.55);
+    transform:translateY(-3px);
+}
+
+.numero{
+    font-size:2.5rem;
+    font-weight:850;
+    color:var(--cyan);
+    line-height:1.1;
+}
+
+.etiqueta{
+    color:var(--suave);
+    font-size:.9rem;
+}
+
+.linea{
+    width:65px;
+    height:4px;
+    background:var(--cyan);
+    border-radius:5px;
+    margin:18px 0;
+}
+
+.circulo{
+    width:115px;
+    height:115px;
+    border:2px solid var(--cyan);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2rem;
+    font-weight:800;
+    margin:auto;
+    box-shadow:0 0 35px rgba(54,214,231,.12);
+}
+
+.flujo{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.paso{
+    background:var(--panel2);
+    border:1px solid var(--linea);
+    border-radius:14px;
+    padding:18px 22px;
+    text-align:center;
+    min-width:145px;
+    font-weight:700;
+}
+
+.flecha{
+    color:var(--cyan);
+    font-size:1.5rem;
+}
+
+.eje{
+    background:var(--panel);
+    border:1px solid var(--linea);
+    color:var(--texto);
+    border-radius:13px;
+    padding:15px;
+    text-align:left;
+    width:100%;
+    min-height:100px;
+    transition:.2s;
+}
+
+.eje:hover,.eje.seleccionado{
+    border-color:var(--cyan);
+    background:#17334a;
+}
+
+.eje strong{
+    color:var(--cyan);
+    display:block;
+    font-size:1.3rem;
+    margin-bottom:4px;
+}
+
+.eje small{color:var(--suave)}
+
+.detalle{
+    background:linear-gradient(145deg,#142b42,#0d1c2e);
+    border:1px solid rgba(54,214,231,.35);
+    border-radius:18px;
+    padding:25px;
+    min-height:250px;
+}
+
+.detalle h3{color:var(--cyan)}
+
+.etapa{
+    border-left:3px solid var(--cyan);
+    padding:0 0 20px 18px;
+    position:relative;
+}
+
+.etapa:before{
+    content:"";
+    position:absolute;
+    left:-8px;
+    top:4px;
+    width:13px;
+    height:13px;
+    border-radius:50%;
+    background:var(--cyan);
+}
+
+.etapa h3{margin:0 0 5px}
+
+.periodo{
+    font-size:.8rem;
+    color:var(--cyan);
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.cierre{
+    font-size:clamp(1.7rem,4vw,3.5rem);
+    font-weight:800;
+    line-height:1.2;
+}
+
+.barra-inferior{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    padding:14px 4vw;
+    background:rgba(5,14,25,.94);
+    border-top:1px solid var(--linea);
+    display:flex;
+    align-items:center;
+    gap:15px;
+    z-index:100;
+}
+
+.progreso{
+    flex:1;
+    height:4px;
+    background:#26384b;
+    border-radius:5px;
+    overflow:hidden;
+}
+
+.progreso div{
+    height:100%;
+    width:10%;
+    background:var(--cyan);
+    transition:.3s;
+}
+
+.contador{
+    color:var(--suave);
+    font-size:.85rem;
+    min-width:55px;
+    text-align:center;
+}
+
+.btn-nav{
+    border:1px solid var(--linea);
+    color:var(--texto);
+    background:var(--panel2);
+    border-radius:10px;
+    padding:8px 15px;
+}
+
+.btn-nav:hover{
+    background:#21415c;
+    color:white;
+}
+
+.btn-principal{
+    background:var(--cyan);
+    color:#061421;
+    border:0;
+    border-radius:10px;
+    font-weight:800;
+    padding:12px 20px;
+}
+
+.btn-principal:hover{background:#7ce9f2}
+
+.pie{
+    position:absolute;
+    bottom:95px;
+    left:7vw;
+    color:#71869c;
+    font-size:.75rem;
+}
+
+@media(max-width:700px){
+    .slide{padding:35px 22px 105px}
+    .panel{padding:18px}
+    .circulo{width:85px;height:85px}
+    .flecha{display:none}
+    .paso{min-width:120px}
+    .barra-inferior{gap:7px;padding:10px}
+    .btn-nav{padding:7px 10px}
+    .pie{display:none}
+}
+
+@media print{
+    body{overflow:visible;background:white;color:black}
+    .slide{
+        display:flex!important;
+        min-height:100vh;
+        page-break-after:always;
+        background:#081321!important;
+        print-color-adjust:exact;
+        -webkit-print-color-adjust:exact;
+    }
+    .barra-inferior{display:none}
+}
+
+/* Códigos QR de innovación docente */
 .qr {
     background: white;
     padding: 5px;
-    border: 1px solid #e7edf2;
     border-radius: 8px;
     display: inline-block;
+    min-width: 105px;
+    min-height: 105px;
 }
 
 .qr img {
     display: block;
+    width: 95px;
+    height: 95px;
 }
 
-.btn-acceso {
-    background: var(--azul);
-    color: white;
-    border-radius: 7px;
-    padding: 8px 13px;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 13px;
-    font-weight: bold;
-}
 
-.btn-acceso:hover {
-    background: var(--acento);
-    color: white;
-}
-
-.mensaje {
-    background: #edf7f6;
-    border-left: 5px solid var(--acento);
-    padding: 15px 20px;
-    border-radius: 8px;
-    font-size: 14px;
-}
-
-.mensaje strong {
-    color: var(--azul);
-}
-
-.pie {
-    border-top: 1px solid #e7edf2;
-    margin-top: 22px;
-    padding-top: 14px;
-    color: #718096;
-    font-size: 12px;
-}
-
-@media(max-width: 767px) {
-    .slide {
-        margin: 0;
-        padding: 25px 18px;
-    }
-}
-
-@media print {
-    body { background: white; }
-    .slide {
-        margin: 0;
-        max-width: none;
-        box-shadow: none;
-        border-radius: 0;
-    }
-    .btn-acceso { display: none; }
-}
 </style>
 </head>
 
 <body>
 
-<div class="slide">
+<main class="presentation">
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <span class="etiqueta">INNOVACIÓN EDUCATIVA</span>
-        <span class="badge text-bg-light">Evidencias de trabajo académico</span>
+<!-- 1. PORTADA -->
+<section class="slide active">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-8">
+            <div class="eyebrow">Universidad Tecnológica de Nezahualcóyotl</div>
+            <div class="linea"></div>
+
+            <h1>
+                De la experiencia<br>
+                <span class="acento">a los resultados.</span>
+            </h1>
+
+            <p class="subtitulo mt-4">
+                Propuesta de trabajo académico e institucional
+                para la promoción a Profesor de Tiempo Completo
+                Titular “B”.
+            </p>
+
+            <div class="mt-4">
+                <span class="badge rounded-pill text-bg-info me-2">2027–2028</span>
+                <span class="badge rounded-pill text-bg-dark border">División de Informática y Computación</span>
+            </div>
+        </div>
+
+        <div class="col-lg-4 text-center">
+            <div class="circulo">25</div>
+            <h3 class="mt-3">Años de trayectoria</h3>
+            <p>Experiencia académica y tecnológica en la UTN</p>
+        </div>
+    </div>
+    <div class="pie">CONCURSO DE PROMOCIÓN · EJERCICIO 2026–2027</div>
+</section>
+
+<!-- 2. TRAYECTORIA -->
+<section class="slide">
+    <div class="eyebrow">01 · Trayectoria</div>
+    <h2>Una trayectoria que evoluciona</h2>
+
+    <div class="row g-4 align-items-stretch">
+        <div class="col-md-4">
+            <div class="panel">
+                <div class="numero">2001</div>
+                <div class="linea"></div>
+                <h3>Docencia</h3>
+                <p>Profesora por asignatura</p>
+                <p class="mb-0">2001 – agosto de 2010</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="panel">
+                <div class="numero">2010</div>
+                <div class="linea"></div>
+                <h3>Consolidación académica</h3>
+                <p>Profesora de Tiempo Completo Asociada “C”</p>
+                <p class="mb-0">Septiembre de 2010 – actualidad</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="panel">
+                <div class="numero">2027</div>
+                <div class="linea"></div>
+                <h3>Nueva contribución</h3>
+                <p>Ampliar responsabilidades académicas, tecnológicas e institucionales.</p>
+                <p class="mb-0 acento">Titular “B”</p>
+            </div>
+        </div>
     </div>
 
-    <h1 class="display-5">
-        De los contenidos a las experiencias de aprendizaje
-    </h1>
+    <p class="mt-4">
+        25 años de participación en la formación de estudiantes
+        y en el desarrollo de proyectos universitarios.
+    </p>
+</section>
 
-    <p class="subtitulo mb-3">
-        Recursos didácticos interactivos para Ingeniería en Tecnologías
-        de la Información e Innovación Digital.
+<!-- 3. EXPERIENCIA TECNOLÓGICA -->
+<section class="slide">
+    <div class="eyebrow">02 · Experiencia tecnológica</div>
+    <h2>La tecnología como solución</h2>
+    <p class="subtitulo mb-4">
+        Una relación con la Universidad que también inició desde el desarrollo de software.
     </p>
 
-    <div class="row g-3 mt-1">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="panel">
+                <div class="numero">01</div>
+                <h3 class="mt-3">Formación profesional</h3>
+                <p>Participación en el desarrollo del SIIE durante la estadía, en el módulo de calificaciones.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="panel">
+                <div class="numero">02</div>
+                <h3 class="mt-3">Desarrollo institucional</h3>
+                <p>Participación en módulos de servicio social, biblioteca y aspirantes.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="panel">
+                <div class="numero">03</div>
+                <h3 class="mt-3">Experiencia profesional</h3>
+                <p>Desarrollo de soluciones de software para atender necesidades de organizaciones particulares.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 p-3 rounded-4" style="background:rgba(54,214,231,.08)">
+        <strong class="acento">Experiencia aplicada:</strong>
+        <span class="text-light"> comprender necesidades, desarrollar soluciones y generar valor.</span>
+    </div>
+</section>
+
+<!-- 4. EXPERIENCIA ACADÉMICA -->
+<section class="slide">
+    <div class="eyebrow">03 · Contribución académica</div>
+    <h2>Formar para resolver problemas</h2>
+
+    <div class="flujo my-4">
+        <div class="paso">
+            <div class="acento fs-2">01</div>
+            Comprender
+        </div>
+        <div class="flecha">→</div>
+        <div class="paso">
+            <div class="acento fs-2">02</div>
+            Aplicar
+        </div>
+        <div class="flecha">→</div>
+        <div class="paso">
+            <div class="acento fs-2">03</div>
+            Resolver
+        </div>
+        <div class="flecha">→</div>
+        <div class="paso">
+            <div class="acento fs-2">04</div>
+            Transferir
+        </div>
+    </div>
+
+    <div class="row g-3 mt-3">
+        <div class="col-md-6">
+            <div class="panel">
+                <h3>Experiencia docente</h3>
+                <p>Programación, desarrollo de software, bases de datos e ingeniería de software.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="panel">
+                <h3>Participación académica</h3>
+                <p>Tutoría, estadías, Programa Dual, actualización curricular y acreditación.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. INNOVACIÓN DOCENTE -->
+
+<!-- 5. INNOVACIÓN DOCENTE -->
+<section class="slide">
+    <div class="eyebrow">04 · Innovación docente</div>
+
+    <h2>Recursos digitales para aprender haciendo</h2>
+
+    <p class="subtitulo mb-4">
+        Materiales interactivos desarrollados y publicados
+        para fortalecer la enseñanza de programación y desarrollo de software.
+    </p>
+
+    <div class="row g-3">
 
         <!-- RECURSO 1 -->
-        <div class="col-md-6">
-            <div class="material">
-                <div class="numero mb-2">RECURSO 01</div>
-                <h3>Fundamentos de Programación</h3>
+        <div class="col-12 col-md-6">
+            <div class="panel h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="badge text-bg-info">RECURSO 01</span>
+                    <span class="acento small">HTML · JS · Bootstrap</span>
+                </div>
+
+                <h3 class="mt-3">Fundamentos de Programación</h3>
+
                 <p>
                     Conceptos, ejemplos, retos, prácticas y editor
                     didáctico de pseudocódigo.
                 </p>
-                <div class="row align-items-center">
-                    <div class="col-7">
-                        <a class="btn-acceso"
-                           href="https://p-agv.github.io/Manuales-TIC/fundamentos.html"
-                           target="_blank">
-                           Explorar manual
-                        </a>
-                    </div>
-                    <div class="col-5 text-center">
+
+                <div class="d-flex align-items-center justify-content-between mt-3">
+                    <a href="https://p-agv.github.io/Manuales-TIC/fundamentos.html"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn btn-sm btn-outline-info">
+                        Explorar recurso ↗
+                    </a>
+
+                    <div class="text-center">
                         <div class="qr" id="qrFP"></div>
                         <small class="text-secondary">Escanea aquí</small>
                     </div>
@@ -195,23 +561,28 @@ h1 {
         </div>
 
         <!-- RECURSO 2 -->
-        <div class="col-md-6">
-            <div class="material">
-                <div class="numero mb-2">RECURSO 02</div>
-                <h3>Programación Estructurada</h3>
+        <div class="col-12 col-md-6">
+            <div class="panel h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="badge text-bg-info">RECURSO 02</span>
+                    <span class="acento small">HTML · JS · Bootstrap</span>
+                </div>
+
+                <h3 class="mt-3">Programación Estructurada</h3>
+
                 <p>
                     Estructuras de control, métodos, recursividad,
                     arreglos y archivos.
                 </p>
-                <div class="row align-items-center">
-                    <div class="col-7">
-                        <a class="btn-acceso"
-                           href="https://p-agv.github.io/Manuales-TIC/programacion-estructurada.html"
-                           target="_blank">
-                           Explorar manual
-                        </a>
-                    </div>
-                    <div class="col-5 text-center">
+
+                <div class="d-flex align-items-center justify-content-between mt-3">
+                    <a href="https://p-agv.github.io/Manuales-TIC/programacion-estructurada.html"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn btn-sm btn-outline-info">
+                        Explorar recurso ↗
+                    </a>
+
+                    <div class="text-center">
                         <div class="qr" id="qrPE"></div>
                         <small class="text-secondary">Escanea aquí</small>
                     </div>
@@ -220,23 +591,28 @@ h1 {
         </div>
 
         <!-- RECURSO 3 -->
-        <div class="col-md-6">
-            <div class="material">
-                <div class="numero mb-2">RECURSO 03</div>
-                <h3>Estructura de Datos</h3>
+        <div class="col-12 col-md-6">
+            <div class="panel h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="badge text-bg-success">RECURSO 03</span>
+                    <span class="acento small">HTML · JS · Bootstrap</span>
+                </div>
+
+                <h3 class="mt-3">Estructura de Datos</h3>
+
                 <p>
-                    Recursos para comprender y practicar estructuras
-                    de datos y su aplicación en soluciones.
+                    Ejercicios guiados y recursos para comprender
+                    y aplicar estructuras de datos en Java.
                 </p>
-                <div class="row align-items-center">
-                    <div class="col-7">
-                        <a class="btn-acceso"
-                           href="https://p-agv.github.io/Manuales-TIC/estructura-datos.html"
-                           target="_blank">
-                           Explorar manual
-                        </a>
-                    </div>
-                    <div class="col-5 text-center">
+
+                <div class="d-flex align-items-center justify-content-between mt-3">
+                    <a href="https://p-agv.github.io/Manuales-TIC/estructura-datos.html"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn btn-sm btn-outline-info">
+                        Explorar recurso ↗
+                    </a>
+
+                    <div class="text-center">
                         <div class="qr" id="qrED"></div>
                         <small class="text-secondary">Escanea aquí</small>
                     </div>
@@ -245,23 +621,28 @@ h1 {
         </div>
 
         <!-- RECURSO 4 -->
-        <div class="col-md-6">
-            <div class="material">
-                <div class="numero mb-2">RECURSO 04</div>
-                <h3>Laboratorio de Fundamentos</h3>
+        <div class="col-12 col-md-6">
+            <div class="panel h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="badge text-bg-success">RECURSO 04</span>
+                    <span class="acento small">HTML · JS · Bootstrap</span>
+                </div>
+
+                <h3 class="mt-3">Laboratorio de Fundamentos</h3>
+
                 <p>
-                    Entorno práctico para experimentar, resolver
-                    retos y fortalecer la lógica de programación.
+                    Entorno práctico para diseñar, ejecutar,
+                    experimentar y comprobar algoritmos.
                 </p>
-                <div class="row align-items-center">
-                    <div class="col-7">
-                        <a class="btn-acceso"
-                           href="https://p-agv.github.io/Manuales-TIC/laborartorio-fundamentos.html"
-                           target="_blank">
-                           Explorar laboratorio
-                        </a>
-                    </div>
-                    <div class="col-5 text-center">
+
+                <div class="d-flex align-items-center justify-content-between mt-3">
+                    <a href="https://p-agv.github.io/Manuales-TIC/laborartorio-fundamentos.html"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn btn-sm btn-outline-info">
+                        Explorar recurso ↗
+                    </a>
+
+                    <div class="text-center">
                         <div class="qr" id="qrLF"></div>
                         <small class="text-secondary">Escanea aquí</small>
                     </div>
@@ -271,37 +652,451 @@ h1 {
 
     </div>
 
-    <div class="mensaje mt-3">
-        <strong>Intención pedagógica:</strong>
-        transformar los contenidos en experiencias que permitan
-        comprender, experimentar, practicar y construir soluciones.
+    <div class="mt-4 p-3 rounded-4"
+         style="background:rgba(54,214,231,.08)">
+
+        <strong class="acento">Intención pedagógica:</strong>
+
+        <span class="text-light">
+            transformar contenidos en experiencias de aprendizaje
+            mediante recursos digitales, actividades prácticas
+            y resolución de problemas.
+        </span>
     </div>
 
-    <div class="d-flex justify-content-between align-items-center pie">
-        <span>Universidad Tecnológica de Nezahualcóyotl</span>
-        <span>HTML · JavaScript · Bootstrap</span>
+    <div class="mt-3 text-center">
+        <small class="text-secondary">
+            Escanea cualquier código QR para acceder al material
+            desde tu dispositivo.
+        </small>
     </div>
 
+</section>
+
+<!-- 6. CONTRIBUCIÓN INSTITUCIONAL -->
+<section class="slide">
+    <div class="eyebrow">05 · Contribución institucional</div>
+    <h2>Participar, colaborar y fortalecer</h2>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="panel">
+                <h3 class="acento">Formación y vinculación</h3>
+                <p>Tutoría, estadías, Programa Dual y relación con el sector productivo.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="panel">
+                <h3 class="violeta">Pertinencia académica</h3>
+                <p>AST, actualización curricular y procesos de acreditación.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="panel">
+                <h3 class="verde">Difusión académica</h3>
+                <p>Participación en EXPROY, congresos y coloquios mediante actividades de coordinación, organización y evaluación.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="panel">
+                <h3 class="acento">Trabajo colegiado</h3>
+                <p>Colaboración en academias, comités y actividades institucionales.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 7. OCHO EJES -->
+<section class="slide">
+    <div class="eyebrow">06 · Propuesta de trabajo</div>
+    <h2>Ocho ejes, una visión integral</h2>
+    <p class="mb-3">Selecciona cada eje para consultar su acción y resultado esperado.</p>
+
+    <div class="row g-3">
+        <div class="col-lg-7">
+            <div class="row row-cols-2 row-cols-md-4 g-2" id="listaEjes">
+                <div class="col">
+                    <button class="eje seleccionado" onclick="mostrarEje('A',this)">
+                        <strong>A</strong><small>Docencia avanzada</small>
+                    </button>
+                </div>
+                <div class="col">
+                    <button class="eje" onclick="mostrarEje('B',this)">
+                        <strong>B</strong><small>Tutoría y estadías</small>
+                    </button>
+                </div>
+                <div class="col">
+                    <button class="eje" onclick="mostrarEje('C',this)">
+                        <strong>C</strong><small>Desarrollo curricular</small>
+                    </button>
+                </div>
+                <div class="col">
+                    <button class="eje" onclick="mostrarEje('D',this)">
+                        <strong>D</strong><small>Formación docente</small>
+                    </button>
+                </div>
+                <div class="col">
+                    <button class="eje" onclick="mostrarEje('E',this)">
+                        <strong>E</strong><small>Vinculación</small>
+                    </button>
+                </div>
+                <div class="col">
+                    <button class="eje" onclick="mostrarEje('F',this)">
+                        <strong>F</strong><small>Producción académica</small>
+                    </button>
+                </div>
+                <div class="col">
+                    <button class="eje" onclick="mostrarEje('G',this)">
+                        <strong>G</strong><small>Desarrollo institucional</small>
+                    </button>
+                </div>
+                <div class="col">
+                    <button class="eje" onclick="mostrarEje('H',this)">
+                        <strong>H</strong><small>Indicadores</small>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="detalle" id="detalleEje">
+                <div class="eyebrow">EJE A</div>
+                <h3>Docencia avanzada</h3>
+                <p>Metodologías activas, proyectos integradores y recursos digitales en las asignaturas del área de software.</p>
+                <hr style="border-color:var(--linea)">
+                <strong class="verde">Resultado esperado</strong>
+                <p class="mb-0">Materiales, prácticas e instrumentos de evaluación actualizados y aplicados.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 8. COMPROMISOS -->
+<section class="slide">
+    <div class="eyebrow">07 · Resultados esperados</div>
+    <h2>Compromisos concretos y verificables</h2>
+
+    <div class="row g-3">
+        <div class="col-6 col-md-3">
+            <div class="panel text-center">
+                <div class="numero">2</div>
+                <h3 class="mt-2">Propuestas</h3>
+                <p class="mb-0">Formación docente, una por año</p>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="panel text-center">
+                <div class="numero">1</div>
+                <h3 class="mt-2">Solución</h3>
+                <p class="mb-0">Proyecto de software documentado</p>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="panel text-center">
+                <div class="numero">1</div>
+                <h3 class="mt-2">Trabajo</h3>
+                <p class="mb-0">Académico sometido a evaluación o publicación</p>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="panel text-center">
+                <div class="numero">1</div>
+                <h3 class="mt-2">Ponencia</h3>
+                <p class="mb-0">Propuesta de participación</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel mt-4">
+        <h3 class="acento">Además:</h3>
+        <p class="mb-0">
+            Materiales y prácticas actualizados; tutorías y proyectos documentados;
+            propuestas curriculares; participación institucional e informes
+            de seguimiento.
+        </p>
+    </div>
+</section>
+
+<!-- 9. CRONOGRAMA -->
+<section class="slide">
+    <div class="eyebrow">08 · Ejecución</div>
+    <h2>Dos años, seis cuatrimestres</h2>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <h3 class="acento mb-3">2027 · Construir</h3>
+
+            <div class="etapa">
+                <div class="periodo">ENERO – ABRIL</div>
+                <h3>Diagnóstico y planeación</h3>
+                <p>Identificar necesidades y definir propuestas.</p>
+            </div>
+
+            <div class="etapa">
+                <div class="periodo">MAYO – AGOSTO</div>
+                <h3>Implementación</h3>
+                <p>Aplicar estrategias docentes y acciones de acompañamiento.</p>
+            </div>
+
+            <div class="etapa">
+                <div class="periodo">SEPTIEMBRE – DICIEMBRE</div>
+                <h3>Consolidación</h3>
+                <p>Dar seguimiento e integrar primeros resultados.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <h3 class="violeta mb-3">2028 · Consolidar</h3>
+
+            <div class="etapa">
+                <div class="periodo">ENERO – ABRIL</div>
+                <h3>Fortalecimiento</h3>
+                <p>Dar continuidad a proyectos académicos y tecnológicos.</p>
+            </div>
+
+            <div class="etapa">
+                <div class="periodo">MAYO – AGOSTO</div>
+                <h3>Evaluación y difusión</h3>
+                <p>Valorar avances y difundir productos académicos.</p>
+            </div>
+
+            <div class="etapa">
+                <div class="periodo">SEPTIEMBRE – DICIEMBRE</div>
+                <h3>Cierre y continuidad</h3>
+                <p>Evaluar resultados e integrar evidencias finales.</p>
+            </div>
+        </div>
+    </div>
+
+    <p class="mt-3">
+        Seguimiento documentado al término de cada cuatrimestre.
+    </p>
+</section>
+
+<!-- 10. CIERRE -->
+<section class="slide">
+    <div class="eyebrow">09 · Compromiso</div>
+
+    <div class="row align-items-center">
+        <div class="col-lg-9">
+            <h2 class="cierre">
+                La experiencia se convierte en
+                <span class="acento">propuestas.</span>
+                <br>
+                Las propuestas, en
+                <span class="verde">resultados.</span>
+            </h2>
+
+            <div class="linea mt-4"></div>
+
+            <p class="subtitulo">
+                Mi compromiso es contribuir con responsabilidad,
+                colaboración y pertinencia al fortalecimiento
+                académico, tecnológico e institucional de la UTN.
+            </p>
+
+            <h3 class="mt-5">Muchas gracias.</h3>
+            <p>Comisión Dictaminadora</p>
+        </div>
+
+        <div class="col-lg-3 text-center mt-4 mt-lg-0">
+            <div class="circulo">UTN</div>
+            <p class="mt-3">2027 – 2028</p>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- CONTROLES -->
+<div class="barra-inferior">
+    <button class="btn-nav" onclick="anterior()" title="Anterior">
+        ←
+    </button>
+
+    <div class="progreso">
+        <div id="barraProgreso"></div>
+    </div>
+
+    <div class="contador" id="contador">1 / 10</div>
+
+    <button class="btn-nav" onclick="siguiente()" title="Siguiente">
+        →
+    </button>
+
+    <button class="btn-nav" onclick="pantallaCompleta()" title="Pantalla completa">
+        ⛶
+    </button>
 </div>
 
 <script>
-const base = "https://p-agv.github.io/Manuales-TIC/";
+const diapositivas = document.querySelectorAll(".slide");
+let actual = 0;
 
-const recursos = [
+function mostrarDiapositiva(indice){
+    actual = Math.max(0,Math.min(indice,diapositivas.length-1));
+
+    diapositivas.forEach((slide,i)=>{
+        slide.classList.toggle("active",i===actual);
+    });
+
+    document.getElementById("contador").textContent =
+        (actual+1)+" / "+diapositivas.length;
+
+    document.getElementById("barraProgreso").style.width =
+        ((actual+1)/diapositivas.length*100)+"%";
+}
+
+function siguiente(){
+    if(actual < diapositivas.length-1){
+        mostrarDiapositiva(actual+1);
+    }
+}
+
+function anterior(){
+    if(actual > 0){
+        mostrarDiapositiva(actual-1);
+    }
+}
+
+function pantallaCompleta(){
+    if(!document.fullscreenElement){
+        document.documentElement.requestFullscreen?.();
+    }else{
+        document.exitFullscreen?.();
+    }
+}
+
+document.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight" || e.key===" " || e.key==="PageDown"){
+        e.preventDefault();
+        siguiente();
+    }
+
+    if(e.key==="ArrowLeft" || e.key==="PageUp"){
+        e.preventDefault();
+        anterior();
+    }
+
+    if(e.key==="Home") mostrarDiapositiva(0);
+    if(e.key==="End") mostrarDiapositiva(diapositivas.length-1);
+});
+
+const contenidoEjes = {
+    A:{
+        nombre:"Docencia avanzada",
+        accion:"Aplicar metodologías activas, proyectos integradores y recursos digitales en programación, desarrollo de software, bases de datos e ingeniería de software.",
+        resultado:"Materiales, prácticas e instrumentos de evaluación actualizados y aplicados."
+    },
+    B:{
+        nombre:"Tutoría y estadías",
+        accion:"Fortalecer el acompañamiento académico y orientar proyectos de estadía y Programa Dual hacia necesidades reales de las organizaciones.",
+        resultado:"Registros de tutoría y seguimiento; proyectos asesorados y documentados."
+    },
+    C:{
+        nombre:"Desarrollo curricular",
+        accion:"Participar en AST y trabajo colegiado para identificar necesidades y proponer mejoras curriculares.",
+        resultado:"Participación documentada en AST y propuestas de mejora curricular."
+    },
+    D:{
+        nombre:"Formación de profesores",
+        accion:"Promover la actualización pedagógica, didáctica, disciplinar y tecnológica, mediante formación y acompañamiento entre docentes.",
+        resultado:"Dos propuestas de formación, una por año, y evidencias de mentoría."
+    },
+    E:{
+        nombre:"Vinculación",
+        accion:"Impulsar la colaboración con empresas e instituciones para desarrollar soluciones de software con participación de estudiantes y docentes.",
+        resultado:"Al menos una solución tecnológica documentada."
+    },
+    F:{
+        nombre:"Producción académica",
+        accion:"Generar y difundir productos académicos derivados de experiencias docentes, tutorías, estadías, Programa Dual e innovación educativa.",
+        resultado:"Un trabajo académico sometido a evaluación o publicación y una propuesta de ponencia."
+    },
+    G:{
+        nombre:"Desarrollo institucional",
+        accion:"Contribuir al trabajo de academias, comités y cuerpos colegiados, así como a actividades académicas institucionales.",
+        resultado:"Participación y productos documentados mediante actas, informes o constancias."
+    },
+    H:{
+        nombre:"Indicadores y seguimiento",
+        accion:"Verificar el avance de las acciones y el cumplimiento de los resultados establecidos.",
+        resultado:"Matriz de indicadores y evidencias por cuatrimestre e informe final."
+    }
+};
+
+function mostrarEje(letra,boton){
+    const eje = contenidoEjes[letra];
+
+    document.querySelectorAll(".eje").forEach(b=>{
+        b.classList.remove("seleccionado");
+    });
+
+    boton.classList.add("seleccionado");
+
+    document.getElementById("detalleEje").innerHTML = `
+        <div class="eyebrow">EJE ${letra}</div>
+        <h3>${eje.nombre}</h3>
+        <p>${eje.accion}</p>
+        <hr style="border-color:var(--linea)">
+        <strong class="verde">Resultado esperado</strong>
+        <p class="mb-0">${eje.resultado}</p>
+    `;
+}
+
+// Navegación táctil
+let inicioX = 0;
+
+document.addEventListener("touchstart",e=>{
+    inicioX=e.changedTouches[0].screenX;
+},{passive:true});
+
+document.addEventListener("touchend",e=>{
+    const finalX=e.changedTouches[0].screenX;
+    const diferencia=finalX-inicioX;
+
+    if(Math.abs(diferencia)>80){
+        if(diferencia<0) siguiente();
+        else anterior();
+    }
+},{passive:true});
+
+
+// GENERACIÓN DE CÓDIGOS QR
+const baseGitHub = "https://p-agv.github.io/Manuales-TIC/";
+
+const recursosQR = [
     { id: "qrFP", archivo: "fundamentos.html" },
     { id: "qrPE", archivo: "programacion-estructurada.html" },
     { id: "qrED", archivo: "estructura-datos.html" },
     { id: "qrLF", archivo: "laborartorio-fundamentos.html" }
 ];
 
-recursos.forEach(recurso => {
-    new QRCode(document.getElementById(recurso.id), {
-        text: base + recurso.archivo,
-        width: 95,
-        height: 95,
-        correctLevel: QRCode.CorrectLevel.H
-    });
+recursosQR.forEach(recurso => {
+
+    const contenedor = document.getElementById(recurso.id);
+
+    if (contenedor && typeof QRCode !== "undefined") {
+
+        new QRCode(contenedor, {
+            text: baseGitHub + recurso.archivo,
+            width: 95,
+            height: 95,
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+    }
+
 });
+
+
+mostrarDiapositiva(0);
 </script>
 
 </body>

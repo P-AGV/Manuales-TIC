@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gestión de Departamentos y Empleados - V2</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f3f6fb;
+        color: #1f2937;
+      }
+      header {
+        background: #172554;
+        color: white;
+        padding: 24px 5%;
+      }
+      header h1 {
+        margin: 0 0 7px;
+      }
+      header p {
+        margin: 0;
+        color: #dbeafe;
+      }
+      main {
+        max-width: 1150px;
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      .stat,
+      .panel {
+        background: white;
+        padding: 18px;
+        border-radius: 11px;
+        box-shadow: 0 3px 12px #0000000c;
+      }
+      .stat span {
+        color: #64748b;
+        font-size: 14px;
+      }
+      .stat strong {
+        display: block;
+        font-size: 27px;
+        margin-top: 8px;
+        color: #172554;
+      }
+      nav {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 17px;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        border-radius: 7px;
+        padding: 10px 14px;
+        font-weight: bold;
+      }
+      nav button {
+        background: white;
+        color: #172554;
+      }
+      nav button.active,
+      .primary {
+        background: #1d4ed8;
+        color: white;
+      }
+      .secondary {
+        background: #e2e8f0;
+        color: #334155;
+      }
+      .danger {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      section {
+        display: none;
+      }
+      section.active {
+        display: block;
+      }
+      .panel {
+        margin-bottom: 16px;
+      }
+      .panel h2 {
+        margin: 0 0 15px;
+        font-size: 20px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 6px;
+        color: #475569;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 11px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        font-size: 14px;
+      }
+      .actions,
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 570px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 10px;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 14px;
+      }
+      th {
+        background: #eff6ff;
+        color: #1e3a8a;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin-top: 14px;
+      }
+      .msg {
+        display: none;
+        padding: 10px;
+        border-radius: 7px;
+        margin-top: 12px;
+      }
+      .msg.ok {
+        display: block;
+        background: #dcfce7;
+        color: #166534;
+      }
+      .msg.err {
+        display: block;
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .hint {
+        font-size: 13px;
+        color: #64748b;
+      }
+      .small {
+        font-size: 12px;
+        padding: 6px 9px;
+      }
+      @media (max-width: 600px) {
+        header h1 {
+          font-size: 21px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Gestión de Departamentos y Empleados</h1>
+      <p>Versión 2 · JavaScript POO + localStorage</p>
+    </header>
+    <main>
+      <div class="stats">
+        <div class="stat">
+          <span>Departamentos</span><strong id="nDep">0</strong>
+        </div>
+        <div class="stat">
+          <span>Empleados</span><strong id="nEmp">0</strong>
+        </div>
+        <div class="stat">
+          <span>Almacenamiento</span
+          ><strong style="font-size: 19px">localStorage</strong>
+        </div>
+      </div>
+      <nav>
+        <button class="active" data-tab="resumen">Resumen</button
+        ><button data-tab="departamentos">Departamentos</button
+        ><button data-tab="empleados">Empleados</button
+        ><button data-tab="consultas">Consultas</button>
+      </nav>
+      <section id="resumen" class="active">
+        <div class="panel">
+          <h2>Versión con persistencia local</h2>
+          <p>
+            Los registros se guardan en el almacenamiento del navegador. Cierra
+            y vuelve a abrir la página para comprobar que los datos permanecen.
+          </p>
+          <p class="hint">
+            Los datos se guardan en este navegador y dispositivo. Si borras los
+            datos del sitio, también se eliminarán estos registros.
+          </p>
+          <button class="danger" id="reiniciar">
+            Restablecer todos los datos
+          </button>
+          <div id="msgResumen" class="msg"></div>
+        </div>
+      </section>
+      <section id="departamentos">
+        <div class="panel">
+          <h2>Registrar departamento</h2>
+          <form id="formDep">
+            <div class="grid">
+              <div>
+                <label>Código</label
+                ><input id="codigo" type="number" min="1" required />
+              </div>
+              <div>
+                <label>Nombre</label
+                ><input id="nombreDep" required maxlength="60" />
+              </div>
+              <div>
+                <label>Director</label
+                ><input id="director" required maxlength="80" />
+              </div>
+            </div>
+            <div class="actions">
+              <button class="primary">Guardar departamento</button
+              ><button type="reset" class="secondary">Limpiar</button>
+            </div>
+          </form>
+          <div id="msgDep" class="msg"></div>
+        </div>
+        <div class="panel">
+          <h2>Departamentos registrados</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Nombre</th>
+                  <th>Director</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="tablaDep"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="empleados">
+        <div class="panel">
+          <h2 id="tituloEmp">Registrar empleado</h2>
+          <form id="formEmp">
+            <div class="grid">
+              <div>
+                <label>Nombre</label
+                ><input id="nombreEmp" required maxlength="80" />
+              </div>
+              <div>
+                <label>Categoría</label
+                ><input id="categoria" required maxlength="60" />
+              </div>
+              <div>
+                <label>Dedicación</label
+                ><select id="dedicacion" required>
+                  <option value="">Selecciona...</option>
+                  <option>Completa</option>
+                  <option>Media</option>
+                </select>
+              </div>
+              <div>
+                <label>Departamento</label
+                ><select id="codigoDepartamento" required></select>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="primary" id="guardarEmp">Guardar empleado</button
+              ><button type="button" class="secondary" id="cancelar" hidden>
+                Cancelar edición
+              </button>
+            </div>
+          </form>
+          <div id="msgEmp" class="msg"></div>
+        </div>
+        <div class="panel">
+          <h2>Empleados registrados</h2>
+          <input id="busqueda" placeholder="Buscar empleado por nombre" />
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Categoría</th>
+                  <th>Dedicación</th>
+                  <th>Departamento</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaEmp"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="consultas">
+        <div class="panel">
+          <h2>Empleados por departamento</h2>
+          <label>Departamento</label
+          ><select id="filtro"></select>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Empleado</th>
+                  <th>Categoría</th>
+                  <th>Dedicación</th>
+                  <th>Departamento</th>
+                </tr>
+              </thead>
+              <tbody id="tablaConsulta"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+      class Departamento {
+        constructor(codigo, nombre, director) {
+          this.codigo = Number(codigo);
+          this.nombre = nombre;
+          this.director = director;
+        }
+      }
+      class Empleado {
+        constructor(nombre, categoria, dedicacion, codigoDepartamento) {
+          this.nombre = nombre;
+          this.categoria = categoria;
+          this.dedicacion = dedicacion;
+          this.codigoDepartamento = Number(codigoDepartamento);
+        }
+      }
+      class Sistema {
+        constructor() {
+          this.departamentos = [];
+          this.empleados = [];
+          this.cargar();
+        }
+        cargar() {
+          this.departamentos = JSON.parse(
+            localStorage.getItem("departamentos") || "[]",
+          ).map((d) => new Departamento(d.codigo, d.nombre, d.director));
+          this.empleados = JSON.parse(
+            localStorage.getItem("empleados") || "[]",
+          ).map(
+            (e) =>
+              new Empleado(
+                e.nombre,
+                e.categoria,
+                e.dedicacion,
+                e.codigoDepartamento,
+              ),
+          );
+        }
+        guardar() {
+          localStorage.setItem(
+            "departamentos",
+            JSON.stringify(this.departamentos),
+          );
+          localStorage.setItem("empleados", JSON.stringify(this.empleados));
+        }
+        registrarDepartamento(d) {
+          if (this.departamentos.some((x) => x.codigo === d.codigo))
+            return "El código ya existe";
+          this.departamentos.push(d);
+          this.guardar();
+          return "Departamento registrado";
+        }
+        registrarEmpleado(e) {
+          if (!this.buscarDepartamento(e.codigoDepartamento))
+            return "El departamento no existe";
+          if (this.buscarEmpleado(e.nombre)) return "El empleado ya existe";
+          this.empleados.push(e);
+          this.guardar();
+          return "Empleado registrado";
+        }
+        buscarDepartamento(c) {
+          return this.departamentos.find((d) => d.codigo === Number(c)) || null;
+        }
+        buscarEmpleado(n) {
+          return (
+            this.empleados.find(
+              (e) => e.nombre.toLowerCase() === n.toLowerCase(),
+            ) || null
+          );
+        }
+        empleadosPorDepartamento(c) {
+          return this.empleados.filter(
+            (e) => e.codigoDepartamento === Number(c),
+          );
+        }
+        actualizarEmpleado(
+          nombreOriginal,
+          nombre,
+          categoria,
+          dedicacion,
+          codigo,
+        ) {
+          let e = this.buscarEmpleado(nombreOriginal);
+          if (!e) return "Empleado no encontrado";
+          let duplicado = this.buscarEmpleado(nombre);
+          if (duplicado && duplicado !== e)
+            return "Ya existe otro empleado con ese nombre";
+          if (!this.buscarDepartamento(codigo))
+            return "El departamento no existe";
+          Object.assign(e, {
+            nombre,
+            categoria,
+            dedicacion,
+            codigoDepartamento: Number(codigo),
+          });
+          this.guardar();
+          return "Empleado actualizado";
+        }
+        eliminarEmpleado(n) {
+          let i = this.empleados.findIndex(
+            (e) => e.nombre.toLowerCase() === n.toLowerCase(),
+          );
+          if (i < 0) return "Empleado no encontrado";
+          this.empleados.splice(i, 1);
+          this.guardar();
+          return "Empleado eliminado";
+        }
+        eliminarDepartamento(c) {
+          if (this.empleados.some((e) => e.codigoDepartamento === Number(c)))
+            return "No se puede eliminar: tiene empleados";
+          let i = this.departamentos.findIndex((d) => d.codigo === Number(c));
+          if (i < 0) return "Departamento no encontrado";
+          this.departamentos.splice(i, 1);
+          this.guardar();
+          return "Departamento eliminado";
+        }
+      }
+      const sistema = new Sistema(),
+        $ = (id) => document.getElementById(id);
+      let editando = null;
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      function msg(id, t, ok) {
+        $(id).textContent = t;
+        $(id).className = "msg " + (ok ? "ok" : "err");
+      }
+      function departamento(c) {
+        return sistema.buscarDepartamento(c)?.nombre || "No encontrado";
+      }
+      function selectores() {
+        let opts = sistema.departamentos
+          .map(
+            (d) =>
+              `<option value="${d.codigo}">${esc(d.nombre)} (${d.codigo})</option>`,
+          )
+          .join("");
+        $("codigoDepartamento").innerHTML =
+          '<option value="">Selecciona...</option>' + opts;
+        $("filtro").innerHTML = '<option value="">Todos</option>' + opts;
+      }
+      function render() {
+        $("nDep").textContent = sistema.departamentos.length;
+        $("nEmp").textContent = sistema.empleados.length;
+        $("tablaDep").innerHTML =
+          sistema.departamentos
+            .map(
+              (d) =>
+                `<tr><td>${d.codigo}</td><td>${esc(d.nombre)}</td><td>${esc(d.director)}</td><td><button class="danger small" onclick="borrarDep(${d.codigo})">Eliminar</button></td></tr>`,
+            )
+            .join("") || '<tr><td colspan="4">Sin departamentos</td></tr>';
+        let q = $("busqueda").value.toLowerCase();
+        $("tablaEmp").innerHTML =
+          sistema.empleados
+            .filter((e) => e.nombre.toLowerCase().includes(q))
+            .map(
+              (e) =>
+                `<tr><td>${esc(e.nombre)}</td><td>${esc(e.categoria)}</td><td>${esc(e.dedicacion)}</td><td>${esc(departamento(e.codigoDepartamento))}</td><td><button class="secondary small" onclick="editar('${encodeURIComponent(e.nombre)}')">Editar</button> <button class="danger small" onclick="borrarEmp('${encodeURIComponent(e.nombre)}')">Eliminar</button></td></tr>`,
+            )
+            .join("") || '<tr><td colspan="5">Sin empleados</td></tr>';
+        let f = $("filtro").value,
+          lista = f ? sistema.empleadosPorDepartamento(f) : sistema.empleados;
+        $("tablaConsulta").innerHTML =
+          lista
+            .map(
+              (e) =>
+                `<tr><td>${esc(e.nombre)}</td><td>${esc(e.categoria)}</td><td>${esc(e.dedicacion)}</td><td>${esc(departamento(e.codigoDepartamento))}</td></tr>`,
+            )
+            .join("") || '<tr><td colspan="4">Sin empleados</td></tr>';
+      }
+      function cancelar() {
+        editando = null;
+        $("formEmp").reset();
+        $("tituloEmp").textContent = "Registrar empleado";
+        $("guardarEmp").textContent = "Guardar empleado";
+        $("cancelar").hidden = true;
+      }
+      $("formDep").addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        let r = sistema.registrarDepartamento(
+          new Departamento(
+            $("codigo").value,
+            $("nombreDep").value.trim(),
+            $("director").value.trim(),
+          ),
+        );
+        msg("msgDep", r, r === "Departamento registrado");
+        if (r === "Departamento registrado") {
+          $("formDep").reset();
+          selectores();
+          render();
+        }
+      });
+      $("formEmp").addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        let data = [
+          $("nombreEmp").value.trim(),
+          $("categoria").value.trim(),
+          $("dedicacion").value,
+          Number($("codigoDepartamento").value),
+        ];
+        let r = editando
+          ? sistema.actualizarEmpleado(editando, ...data)
+          : sistema.registrarEmpleado(new Empleado(...data));
+        msg(
+          "msgEmp",
+          r,
+          r === "Empleado registrado" || r === "Empleado actualizado",
+        );
+        if (r === "Empleado registrado" || r === "Empleado actualizado") {
+          cancelar();
+          render();
+        }
+      });
+      window.editar = (n) => {
+        let e = sistema.buscarEmpleado(decodeURIComponent(n));
+        editando = e.nombre;
+        $("nombreEmp").value = e.nombre;
+        $("categoria").value = e.categoria;
+        $("dedicacion").value = e.dedicacion;
+        $("codigoDepartamento").value = e.codigoDepartamento;
+        $("tituloEmp").textContent = "Actualizar empleado";
+        $("guardarEmp").textContent = "Guardar cambios";
+        $("cancelar").hidden = false;
+        document.querySelector('[data-tab="empleados"]').click();
+      };
+      window.borrarEmp = (n) => {
+        n = decodeURIComponent(n);
+        if (confirm("¿Eliminar a " + n + "?")) {
+          msg("msgEmp", sistema.eliminarEmpleado(n), true);
+          render();
+        }
+      };
+      window.borrarDep = (c) => {
+        let r = sistema.eliminarDepartamento(c);
+        msg("msgDep", r, r === "Departamento eliminado");
+        selectores();
+        render();
+      };
+      $("cancelar").onclick = cancelar;
+      $("busqueda").oninput = render;
+      $("filtro").onchange = render;
+      document.querySelectorAll("nav button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            document
+              .querySelectorAll("nav button")
+              .forEach((x) => x.classList.toggle("active", x === b));
+            document
+              .querySelectorAll("main section")
+              .forEach((s) =>
+                s.classList.toggle("active", s.id === b.dataset.tab),
+              );
+          }),
+      );
+      $("reiniciar").onclick = () => {
+        if (
+          confirm(
+            "¿Eliminar permanentemente todos los datos guardados en este navegador?",
+          )
+        ) {
+          localStorage.removeItem("departamentos");
+          localStorage.removeItem("empleados");
+          sistema.cargar();
+          selectores();
+          render();
+          msg("msgResumen", "Almacenamiento restablecido.", true);
+        }
+      };
+      selectores();
+      render();
+    </script>
+  </body>
+</html>
